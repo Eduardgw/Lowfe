@@ -2,8 +2,8 @@
 
 # Parâmetros de áudio
 VOLUME_MAX=70
-PASSO_FADE=10
-VELOCIDADE=0.20
+PASSO_FADE=5
+VELOCIDADE=0.10
 TRAVA_MANUAL="$HOME/.config/mpd/manual_pause"
 
 # Inicialização do serviço de áudio do usuário
@@ -12,7 +12,7 @@ systemctl --user start mpd
 # Configuração da fila do MPD
 mpc -q clear
 mpc -q update
-mpc -q add testes/
+mpc -q add Low-FI/
 mpc -q repeat on
 mpc -q random on
 mpc -q volume 0
@@ -59,7 +59,7 @@ encerrar_servico() {
 
 trap 'encerrar_servico' INT TERM
 
-echo "<6>Servico de Radio Lofi Iniciado com Sucesso."
+echo "<6>Servico de Radio Low-Fi Iniciado com Sucesso."
 
 while true; do
     if [ -f "$TRAVA_MANUAL" ]; then
@@ -80,6 +80,10 @@ while true; do
                 current_app != "cava" &&
                 current_app != "mpd" &&
                 current_app != "Music" &&
+                current_app != "KWin" &&
+                current_app != "Konsole" &&
+                current_app != "libcanberra" &&
+                current_app != "ZapZap" &&
                 current_app != "Music Player Daemon") {
                 print current_app
             }
@@ -95,7 +99,7 @@ while true; do
         fi
 
         if [ "$LOFI_TOCANDO" -eq 1 ]; then
-            echo "<6>Audio externo detectado ($APP_ATIVO). Parando Lofi."
+            echo "<6>Audio externo detectado ($APP_ATIVO). Parando Low-Fi."
             fade_out_and_pause
             LOFI_TOCANDO=0
             TEMPO_SLEEP=2
@@ -118,7 +122,7 @@ while true; do
             CONTADOR_SILENCIO=$((CONTADOR_SILENCIO + 1))
 
             if [ "$CONTADOR_SILENCIO" -eq 3 ]; then
-                echo "<6>Sistema em silencio detectado. Ativando Lofi."
+                echo "<6>Sistema em silencio detectado. Ativando Low-Fi."
                 play_and_fade_in
                 LOFI_TOCANDO=1
                 CONTADOR_SILENCIO=0
