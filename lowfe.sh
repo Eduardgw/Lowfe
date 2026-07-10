@@ -1,0 +1,132 @@
+#!/bin/sh
+
+# Parâmetros de áudio
+VOLUME_MAX=70
+PASSO_FADE=10
+VELOCIDADE=0.20
+TRAVA_MANUAL="$HOME/.config/mpd/manual_pause"
+
+# Inicialização do serviço de áudio do usuário
+systemctl --user start mpd
+
+# Configuração da fila do MPD
+mpc -q clear
+mpc -q update
+mpc -q add testes/
+mpc -q repeat on
+mpc -q random on
+mpc -q volume 0
+
+CONTADOR_SILENCIO=0
+CONTADOR_ATIVIDADE_EXTERNA=0
+LOFI_TOCANDO=0
+TEMPO_SLEEP=2
+LOFI_FOI_RESETADO=0
+
+fade_out_and_pause() {
+    VOL_ATUAL=$(mpc volume | awk '{print $2}' | tr -d '%')
+    if [ -z "$VOL_ATUAL" ]; then VOL_ATUAL=$VOLUME_MAX; fi
+
+    while [ "$VOL_ATUAL" -gt 0 ]; do
+        VOL_ATUAL=$((VOL_ATUAL - PASSO_FADE))
+        if [ "$VOL_ATUAL" -lt 0 ]; then VOL_ATUAL=0; fi
+        mpc -q volume $VOL_ATUAL
+        sleep $VELOCIDADE
+    done
+    mpc -q pause
+}
+
+play_and_fade_in() {
+    mpc -q volume 0
+    mpc -q play
+    VOL_ATUAL=0
+    while [ "$VOL_ATUAL" -lt "$VOLUME_MAX" ]; do
+        VOL_ATUAL=$((VOL_ATUAL + PASSO_FADE))
+        if [ "$VOL_ATUAL" -gt "$VOLUME_MAX" ]; then VOL_ATUAL=$VOLUME_MAX; fi
+        mpc -q volume $VOL_ATUAL
+        sleep $VELOCIDADE
+    done
+}
+
+encerrar_servico() {
+    echo "<5>Sinal de encerramento recebido. Limpando processos..."
+    if [ "$LOFI_TOCANDO" -eq 1 ]; then
+        fade_out_and_pause
+    fi
+    systemctl --user stop mpd
+    exit 0
+}
+
+trap 'encerrar_servico' INT TERM
+
+echo "<6>Servico de Radio Lofi Iniciado com Sucesso."
+
+while true; do
+    if [ -f "$TRAVA_MANUAL" ]; then
+        if [ "$LOFI_TOCANDO" -eq 1 ]; then
+            echo "<6>Pausa manual detectada. Aplicando fade-out."
+            fade_out_and_pause
+            LOFI_TOCANDO=0
+        fi
+        sleep 5
+        continue
+    fi
+
+    AUDIO_REAL=$(wpctl status | awk '
+        /[0-9]+\./ && !/output_|input_|monitor_/ { current_app = $2 }
+        />/ && /\[active\]/ {
+            if (current_app != "plasmashell" &&
+                current_app != "kwin_wayland" &&
+                current_app != "cava" &&
+                current_app != "mpd" &&
+                current_app != "Music" &&
+                current_app != "Music Player Daemon") {
+                print current_app
+            }
+        }
+    ')
+
+    if [ -n "$AUDIO_REAL" ]; then
+        APP_ATIVO=$(echo "$AUDIO_REAL" | head -n 1)
+        CONTADOR_SILENCIO=0
+
+        if [ "$LOFI_FOI_RESETADO" -eq 0 ]; then
+            CONTADOR_ATIVIDADE_EXTERNA=$((CONTADOR_ATIVIDADE_EXTERNA + 1))
+        fi
+
+        if [ "$LOFI_TOCANDO" -eq 1 ]; then
+            echo "<6>Audio externo detectado ($APP_ATIVO). Parando Lofi."
+            fade_out_and_pause
+            LOFI_TOCANDO=0
+            TEMPO_SLEEP=2
+            LOFI_FOI_RESETADO=0
+        fi
+
+        if [ "$LOFI_TOCANDO" -eq 1 ]; then LIMITE_ATIVIDADE=20; else LIMITE_ATIVIDADE=10; fi
+
+        if [ "$CONTADOR_ATIVIDADE_EXTERNA" -ge "$LIMITE_ATIVIDADE" ] && [ "$LOFI_FOI_RESETADO" -eq 0 ]; then
+            echo "<5>Uso longo de audio detectado ($APP_ATIVO). Resetando player."
+            mpc -q next
+            mpc -q stop
+            CONTADOR_ATIVIDADE_EXTERNA=0
+            LOFI_FOI_RESETADO=1
+        fi
+    else
+        CONTADOR_ATIVIDADE_EXTERNA=0
+
+        if [ "$LOFI_TOCANDO" -eq 0 ]; then
+            CONTADOR_SILENCIO=$((CONTADOR_SILENCIO + 1))
+
+            if [ "$CONTADOR_SILENCIO" -eq 3 ]; then
+                echo "<6>Sistema em silencio detectado. Ativando Lofi."
+                play_and_fade_in
+                LOFI_TOCANDO=1
+                CONTADOR_SILENCIO=0
+                LOFI_FOI_RESETADO=0
+                TEMPO_SLEEP=1
+            fi
+        fi
+    fi
+
+    sleep $TEMPO_SLEEP
+done
