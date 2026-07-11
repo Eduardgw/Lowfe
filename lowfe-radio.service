@@ -1,0 +1,14 @@
+[Unit]
+Description=Servico de Radio Lofi Inteligente em Background
+BindsTo=graphical-session.target
+After=pipewire.service wireplumber.service mpd.service graphical-session.target
+Requires=pipewire.service wireplumber.service
+
+[Service]
+Type=simple
+ExecStart=/home/eduardgw/.local/bin/lowfe_service.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
