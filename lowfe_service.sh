@@ -78,7 +78,7 @@ echo "<6>Servico de Radio Low-Fi Iniciado com Sucesso."
 while true; do
 
     TELA_BLOQUEADA=$(
-        qdbus org.freedesktop.ScreenSaver \
+        qdbus6 org.freedesktop.ScreenSaver \
             /org/freedesktop/ScreenSaver \
             org.freedesktop.ScreenSaver.GetActive 2>/dev/null
     )
