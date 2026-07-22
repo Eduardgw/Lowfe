@@ -1,7 +1,9 @@
 #!/bin/sh
 
-VOLUME_MAX=70
+VOLUME_MAX=60
 TRAVA_MANUAL="$HOME/.config/mpd/manual_pause"
+
+LIMITE_ATIVIDADE=80
 
 PASSO_RAPIDO=5
 VEL_RAPIDA=0.10
@@ -11,12 +13,12 @@ VEL_LENTA=0.20
 
 systemctl --user start mpd
 
+mpc -q volume 0
 mpc -q clear
 mpc -q update
 mpc -q add Low-FI/
 mpc -q repeat on
 mpc -q random on
-mpc -q volume 0
 
 CONTADOR_SILENCIO=0
 CONTADOR_ATIVIDADE_EXTERNA=0
@@ -142,12 +144,6 @@ while true; do
             LOFI_TOCANDO=0
             TEMPO_SLEEP=2
             LOFI_FOI_RESETADO=0
-        fi
-
-        if [ "$LOFI_TOCANDO" -eq 1 ]; then
-            LIMITE_ATIVIDADE=20
-        else
-            LIMITE_ATIVIDADE=20
         fi
 
         if [ "$CONTADOR_ATIVIDADE_EXTERNA" -ge "$LIMITE_ATIVIDADE" ] &&
