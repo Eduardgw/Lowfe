@@ -1,0 +1,9 @@
+Lowfe
+Copyright (C) 2026 Eduard Gysi Weiser
+
+Lowfe is a derivative work of plasmusic-toolbar (https://github.com/ccatterina/plasmusic-toolbar),
+Copyright (C) Claudio Catterina, distributed under the GNU General Public License v3.0.
+
+The widget interface (contents/ui, contents/config) and translations are based on the
+plasmusic-toolbar code, modified for Lowfe in 2026. As a derivative work, Lowfe is also
+distributed under the GPL-3.0 (see the LICENSE file).

@@ -1,0 +1,28 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "contact@explosionlab.com",
+                "Name": "Eduard Gysi Weiser"
+            },
+            {
+                "Email": "catterina.claudio@gmail.com",
+                "Name": "Claudio Catterina (Original plasmusic-toolbar)"
+            }
+        ],
+        "Description": "Automatic lofi radio: plays by itself when nothing else is playing, and shows up only then",
+        "BugReportUrl": "https://github.com/Eduardgw/Lowfe/issues",
+        "Website": "https://github.com/Eduardgw/Lowfe",
+        "Icon": "lowfe.svg",
+        "Id": "lowfe",
+        "License": "GPL-3.0",
+        "Name": "Lowfe",
+        "Version": "1.0.0",
+        "Category": "Multimedia"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0.4",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.multimediacontrols"
+    ]
+}

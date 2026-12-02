@@ -1,0 +1,444 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: lowfe\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-01 22:46-0300\n"
+"Last-Translator: Eduard Gysi Weiser\n"
+"Language-Team: none\n"
+"Language: pt-BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "%1 is the media artist/author and %2 is the player name"
+msgid "by %1 (%2)"
+msgstr "por %1 (%2)"
+
+msgid "(Experimental feature)"
+msgstr "(Função experimental)"
+
+msgid "Advanced"
+msgstr "Avançado"
+
+msgid "Album cover"
+msgstr "Capa do álbum"
+
+msgid "Album cover radius:"
+msgstr "Borda da capa do álbum"
+
+msgid "Album placeholder:"
+msgstr "Espaço reservado para capa do álbum"
+
+msgid "Album title position:"
+msgstr "Posição do título do álbum"
+
+msgid "All the music inside this folder becomes the radio playlist."
+msgstr "Toda a música dentro desta pasta vira a playlist da rádio."
+
+msgid "Always scroll"
+msgstr "Sempre rolar"
+
+msgid "Always scroll except on mouse over"
+msgstr "Rolar sempre, exceto ao posicionar o mouse acima"
+
+msgid "Artists position:"
+msgstr "Posição do artista"
+
+msgid "Audio event debounce (seconds):"
+msgstr "Debounce de eventos de áudio (segundos):"
+
+msgid "Audio output:"
+msgstr "Saída de áudio:"
+
+msgid "Automatic"
+msgstr "Automática"
+
+msgid ""
+"Automatic tries PulseAudio, then PipeWire, then ALSA, skipping outputs that "
+"made the player crash."
+msgstr ""
+"Automática tenta PulseAudio, depois PipeWire e depois ALSA, pulando saídas "
+"que derrubaram o player."
+
+msgid "Background"
+msgstr "Fundo"
+
+msgid "Background (desktop widget only):"
+msgstr "Fundo (apenas widget da área de trabalho):"
+
+msgid "Background radius:"
+msgstr "Borda do fundo"
+
+msgid "Behaviour"
+msgstr "Comportamento"
+
+msgid "Center"
+msgstr "Centro"
+
+msgid "Checking…"
+msgstr "Verificando…"
+
+msgid "Choose a Font"
+msgstr "Escolher uma fonte"
+
+msgid "Choose the folder with your lofi music"
+msgstr "Escolha a pasta com as suas músicas lofi"
+
+msgid "Choose…"
+msgstr "Escolher"
+
+msgid "Clear"
+msgstr "Limpar"
+
+msgid "Colors from album cover"
+msgstr "Cores da capa do álbum"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Custom font:"
+msgstr "Fonte personalizada"
+
+msgid "Daemon log level:"
+msgstr "Nível de log do daemon:"
+
+msgid "Debug (verbose)"
+msgstr "Debug (detalhado)"
+
+msgid "Diagnose"
+msgstr "Diagnosticar"
+
+msgid "Disable"
+msgstr "Desativar"
+
+msgid "Enable"
+msgstr "Ativar"
+
+msgid "Enable Lowfe"
+msgstr "Ativar o Lowfe"
+
+msgid "Enabled"
+msgstr "Ativado"
+
+msgid "Failed"
+msgstr "Falhou"
+
+msgid "Fallback to icon if cover is not available"
+msgstr "Caso a capa não esteja disponível, utilize o ícone como alternativa."
+
+msgid "Fill available space in the panel"
+msgstr "Preencher o espaço livre no painel"
+
+msgid "Fill available space with playback controls"
+msgstr "Prencher espaço disponível com os controles de reprodução"
+
+msgid "First line"
+msgstr "primeira linha"
+
+msgid "Font customization"
+msgstr "Personalização da fonte"
+
+msgid "Full View"
+msgstr "Visão completa"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Hide album name for singles:"
+msgstr "Ocultar nome do álbum para singles"
+
+msgid "Hide delay on external audio (seconds):"
+msgstr "Atraso para ocultar no áudio externo (segundos):"
+
+msgid "Hide delay on manual pause (seconds):"
+msgstr "Atraso para ocultar na pausa manual (segundos):"
+
+msgid "Hide player control keybinds in tooltip"
+msgstr "Oculta os atalhos de controles nas dicas de ferramentas"
+
+msgid "Hover tooltip"
+msgstr "Dica de ferramenta ao passar o cursor"
+
+msgid "Icon customization"
+msgstr "Personalização do ícone"
+
+msgid "Icon:"
+msgstr "ícone"
+
+msgid ""
+"If the album name and the track title match, the album name will be hidden."
+msgstr ""
+"Se o nome do álbum e o título da faixa coincidirem, o nome do álbum ficará "
+"oculto."
+
+msgid "Ignored audio apps:"
+msgstr "Apps de áudio ignorados:"
+
+msgid "Ignored media players:"
+msgstr "Players de mídia ignorados:"
+
+msgid ""
+"Indexing your music library… %1 tracks found so far. The first time can take "
+"a while."
+msgstr ""
+"Indexando a sua biblioteca de músicas… %1 faixas encontradas até agora. Na "
+"primeira vez pode demorar."
+
+msgid "Info (default)"
+msgstr "Info (padrão)"
+
+msgid "Layout"
+msgstr "Formato"
+
+msgid "Left"
+msgstr "Esquerda"
+
+msgid "Left (Top for vertical panel)"
+msgstr "Esquerda (Topo para painel vertical)"
+
+msgid "Logs"
+msgstr "Logs"
+
+msgid "Lowfe: indexing library…"
+msgstr "Lowfe: indexando a biblioteca…"
+
+msgid "Lowfe: set up needed"
+msgstr "Lowfe: configuração necessária"
+
+msgid "Maximum resizable width:"
+msgstr "Largura máxima modificável"
+
+msgid "Maximum volume:"
+msgstr "Volume máximo:"
+
+msgid "Middle-click to pause"
+msgstr "Clique no botão do meio para pausar"
+
+msgid "Middle-click to play"
+msgstr "Clique no botão do meio para reproduzir"
+
+msgid "Minimum resizable width:"
+msgstr "largura mínima modificável"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Music folder not found: %1"
+msgstr "Pasta de músicas não encontrada: %1"
+
+msgid "Music folder:"
+msgstr "Pasta de músicas:"
+
+msgid "Needs an update"
+msgstr "Precisa de atualização"
+
+msgid "No media found behavior"
+msgstr "Nenhuma reprodução encontrada"
+
+msgid "No media playing"
+msgstr "Nenhuma mídia reproduzindo"
+
+msgid "No playable tracks were found in %1."
+msgstr "Nenhuma faixa reproduzível foi encontrada em %1."
+
+msgid "Not set up"
+msgstr "Não configurado"
+
+msgid "Output:"
+msgstr "Saída:"
+
+msgid "Panel View"
+msgstr "Visão no painel"
+
+msgid "Pause scrolling while media is not playing"
+msgstr "Pausar rolagem enquanto não houver reprodução"
+
+msgid "PipeWire startup timeout (seconds):"
+msgstr "Tempo limite de inicialização do PipeWire (segundos):"
+
+msgid "Playback controls customization"
+msgstr "Personalização dos controles de reprodução"
+
+msgid "Reset position when scrolling is paused"
+msgstr "Reiniciar a posição quando a rolagem for pausada"
+
+msgid "Reset track after external audio (seconds):"
+msgstr "Reiniciar faixa após áudio externo (segundos):"
+
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgid "Restart service"
+msgstr "Reiniciar serviço"
+
+msgid "Right"
+msgstr "Direita"
+
+msgid "Right (Bottom for vertical panel)"
+msgstr "Direita (Inferior para painel vertical)"
+
+msgid "Round album cover"
+msgstr "Capa do álbum aredondada"
+
+msgid "Running"
+msgstr "Em execução"
+
+msgid "Save and restart service"
+msgstr "Salvar e reiniciar o serviço"
+
+msgid "Scroll only on mouse over"
+msgstr "Rolar apenas ao posicionar o mouse acima"
+
+msgid "Second line"
+msgstr "Segunda linha"
+
+msgid "Service"
+msgstr "Serviço"
+
+msgid "Settings…"
+msgstr "Configurações…"
+
+msgid "Show advanced timing and logging options"
+msgstr "Mostrar opções avançadas de tempo e log"
+
+msgid "Show album cover"
+msgstr "Mostrar capa do álbum"
+
+msgid "Show icon:"
+msgstr "Mostrar o ícone"
+
+msgid "Show play/pause control"
+msgstr "Mostrar controle de reproduzir/pausar"
+
+msgid "Show playback controls"
+msgstr "Mostrar controles de reprodução"
+
+msgid "Show skip forward control"
+msgstr "Mostrar controle de pular para faixa seguinte"
+
+msgid "Show song text"
+msgstr "Mostrar texto da música"
+
+msgid "Show widget when no media found"
+msgstr "mostrar widget quando não encontrar reprodução"
+
+msgid "Size:"
+msgstr "Tamanho"
+
+msgid "Song Text Customization"
+msgstr "Personalização do texto da música"
+
+msgid "Song text alignment:"
+msgstr "Alinhamento do texto"
+
+msgid "Song text customization"
+msgstr "Personalização do texto da música"
+
+msgid "Song title position:"
+msgstr "Posição do título da música"
+
+msgid "Space between controls"
+msgstr "Espaço entre os controles"
+
+msgid "Space-separated names. Sounds from these apps do not stop the radio."
+msgstr "Nomes separados por espaço. Sons desses apps não interrompem a rádio."
+
+msgid "Speed:"
+msgstr "Velocidade"
+
+msgid "Standard"
+msgstr "Padrão"
+
+msgid "Start after silence of (seconds):"
+msgstr "Iniciar após silêncio de (segundos):"
+
+msgid "Status:"
+msgstr "Status:"
+
+msgid "Stopped"
+msgstr "Parado"
+
+msgid "Text displayed when no media found:"
+msgstr "texto exibido quando não encontrar reprodução:"
+
+msgid "Text scrolling"
+msgstr "Texto rolando"
+
+msgid ""
+"The Lowfe background service is not set up yet. It plays lofi on its own "
+"when nothing else is playing."
+msgstr ""
+"O serviço em segundo plano do Lowfe ainda não foi configurado. Ele toca lofi "
+"sozinho quando nada mais está tocando."
+
+msgid "The Lowfe helper script could not be run."
+msgstr "Não foi possível executar o script auxiliar do Lowfe."
+
+msgid "The Lowfe service failed to start."
+msgstr "O serviço do Lowfe falhou ao iniciar."
+
+msgid "The Lowfe service needs to be updated."
+msgstr "O serviço do Lowfe precisa ser atualizado."
+
+msgid "The helper script could not be run"
+msgstr "Não foi possível executar o script auxiliar"
+
+msgid "The music folder is empty: %1"
+msgstr "A pasta de músicas está vazia: %1"
+
+msgid ""
+"The widget fills all available width in the horizontal panel (or height in "
+"the vertical panel);  the icon is aligned to the left (or top) and the "
+"playback controls are aligned to the right (or bottom); The song text can be "
+"positioned based on user preference."
+msgstr ""
+"O widget preenche toda a largura disponível no painel horizontal (ou altura "
+"no painel vertical);  O ícone é alinhado à esquerda (ou ao topo) e os "
+"controles de reprodução são alinhados à direita (ou inferior);  o texto da "
+"música pode ser posicionado de acordo com a preferência do usuário."
+
+msgid "Transparent"
+msgstr "Transparente"
+
+msgid "Transparent (Shadow content)"
+msgstr "Transparente (com sombra)"
+
+msgid "Truncated text style:"
+msgstr "Estilo de texto truncado"
+
+msgid "Update service"
+msgstr "Atualizar serviço"
+
+msgid "Use album cover as background"
+msgstr "Usar a capa do álbum como fundo"
+
+msgid "Use album cover as icon"
+msgstr "Usar a capa do álbum como ícone"
+
+msgid "Use album cover as icon should be checked for background to work."
+msgstr ""
+"A opção Usar a capa do álbum como ícone deve estar marcada para que o plano "
+"de fundo funcione."
+
+msgid "Use fixed width"
+msgstr "Usar largura fixa"
+
+msgid ""
+"When enabled, playback controls are spread across the full width of the "
+"widget. When disabled, they are grouped together in the center."
+msgstr ""
+"Quando ativado, os controles de reprodução são distribuidos ao longo de toda "
+"a largura do widget. Quando desativado, eles são agrupados juntos no centro."
+
+msgid "When text overflows:"
+msgstr "Quando o texto ultrapassar o tamanho máximo"
+
+msgid "Works only when the text is not scrolling and in the initial position"
+msgstr ""
+"Funciona apenas quando o texto não está rolando e está na posição inicial."
+
+msgid "fixed width:"
+msgstr "largura fixa"
+
+msgid "max width:"
+msgstr "largura máxima"

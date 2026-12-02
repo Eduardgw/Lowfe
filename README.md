@@ -1,34 +1,70 @@
+<div align="center">
+
 # Lowfe
 
-A lightweight, private Lo-Fi radio background daemon and KDE Plasma 6 panel widget powered by **MPD** and **MPC**.
+
+
+An automatic Lo-Fi radio background daemon and KDE Plasma 6 widget powered by **MPD** and **MPC**. It stays hidden while you are listening to something else and quietly fades in your Lo-Fi playlist whenever your system goes silent.
+
+</div>
+
 
 ## Features
 
-- **Smart Audio Detection:** Automatically fades in Lo-Fi music after a short period of system audio silence and pauses smoothly when other media starts playing or when the screen locks.
-- **Private Metadata Sync:** Shares track details (artist, title, progress, volume, and cover art) locally via `~/.config/lofi-radio/status.json` instead of global MPRIS, keeping playback isolated from system media controllers.
-- **Low Recurce Usage:** Written in shell and relying solely on local files, it uses very few system resources..
+- **Automatic Playback:** Fades in Lo-Fi music after a few seconds of silence, and fades out smoothly when another app plays audio, an MPRIS player starts, or your screen locks.
+- **Dedicated MPD Instance:** Runs its own isolated `mpd` process over a local Unix socket—no need to mess with your system `mpd.conf` or hijack port `6600`.
+- **Private & Clean:** Shares track info and cover art locally via `$XDG_RUNTIME_DIR/lowfe/state` instead of global MPRIS, so it doesn't clutter your media keys or system tray.
+- **Lightweight & Event-Driven:** Written in pure POSIX shell using `pactl`, `dbus-monitor`, `inotifywait`, and `mpc idle`, using almost zero CPU when idle.
+- **Built-in Setup & CLI:** Configure everything straight from the widget settings or control it from the terminal/shortcuts with the `lowfe` CLI.
 
 ## Requirements
 
-- **MPD** (`mpd`) & **MPC** (`mpc`)
-- **PipeWire** with `pipewire-pulse`
+**Required:**
+- `mpd` & `mpc`
+- `wireplumber` (`wpctl`)
+- `systemd` & `awk`
 
-## Configuration
+**Recommended (for instant event detection instead of polling):**
+- `libpulse` / `pulseaudio-utils` (`pactl`)
+- `dbus` (`dbus-monitor`)
+- `inotify-tools` (`inotifywait`)
 
-### 1. MPD Setup (`~/.config/mpd/mpd.conf`)
+**Optional:**
+- `libnotify` (`notify-send`) & `pipewire` (`pw-play`) for toggle notifications and sound feedback.
 
-Point `music_directory` to your Lo-Fi library and use the `pulse` output (routed via `pipewire-pulse`) to avoid real-time scheduling limits (`RLIMIT_RTTIME`):
+## Setup
 
-```ini
-music_directory     "~/Music/Low-FI"
-playlist_directory  "~/.config/mpd/playlists"
-db_file             "~/.config/mpd/database"
-state_file          "~/.local/share/mpd/state"
+1. Install the `.plasmoid` package (via **Add Widgets > Get New Widgets > Install From Local File** or `kpackagetool6 -t Plasma/Applet -i lowfe.plasmoid`).
+2. Add **Lowfe** to your Plasma panel.
+3. Open the widget's **Configure > Service** tab, pick your music folder (defaults to `~/Music/Low-FI`), and click **Enable**.
 
-bind_to_address     "localhost"
-port                "6600"
+Lowfe will automatically generate its config, start the `lowfe.service` user unit, index your music folder in the background, and link the `lowfe` command to `~/.local/bin/lowfe`.
 
-audio_output {
-    type    "pulse"
-    name    "PipeWire Pulse"
-}
+## CLI Usage
+
+You can bind `lowfe toggle` to a global keyboard shortcut in KDE or use the CLI directly:
+
+```bash
+lowfe toggle      # turn automatic radio on/off
+lowfe next        # skip to the next track
+lowfe status      # print current service and playback state
+lowfe doctor      # check dependencies, service status, and audio outputs
+lowfe log         # view recent service logs
+```
+
+## Uninstalling
+
+1. Open **Configure > Service** and click **Disable** (or run `lowfe uninstall`) to stop and remove the systemd service and CLI wrapper.
+2. Remove the widget from Plasma.
+3. *(Optional)* Delete leftover config, database, and icon files:
+```bash
+rm -rf ~/.config/lowfe ~/.local/state/lowfe ~/.local/share/icons/hicolor/scalable/apps/lowfe.svg
+```
+
+
+
+## Credits & License
+
+The widget UI, base code and translations are based on [plasmusic-toolbar](https://github.com/ccatterina/plasmusic-toolbar) by Claudio Catterina.
+
+Licensed under **GPL-3.0**.

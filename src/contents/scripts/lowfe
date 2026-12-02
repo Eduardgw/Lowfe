@@ -1,0 +1,472 @@
+#!/bin/sh
+# Lowfe - command-line interface.
+
+
+LOWFE_DIR=$(cd "$(dirname "$(readlink -f "$0")")" && pwd -P) || exit 1
+# shellcheck source=lowfe-common.sh
+. "$LOWFE_DIR/lowfe-common.sh"
+
+usage() {
+    cat <<EOF
+Lowfe $LOWFE_VERSION - automatic lofi radio
+
+Usage: lowfe <command> [options]
+
+  toggle | on | off [--quiet]   turn the radio on/off (--quiet: no sound or notification)
+  next                          next track
+  status                        service status (key=value)
+  setup [--no-start]            install and start the user systemd service
+  uninstall                     remove the service
+  restart [--no-block]          restart the service
+  doctor [-v]                   diagnostics (summary; -v: details and logs)
+  log [N]                       last N lines of the service log (default 40)
+  config list                   show the configuration
+  config get <KEY>              show a value
+  config set <KEY> <VALUE>      change a value (use 'lowfe restart' to apply)
+version                       show the version
+
+Keys: $CONFIG_KEYS
+EOF
+}
+
+# Dependencies
+has_cmd() { command -v "$1" >/dev/null 2>&1; }
+
+package_hint() {
+case $1 in
+mpd)          echo "mpd (Arch/Debian/Fedora)" ;;
+mpc)          echo "mpc (Arch/Debian/Fedora)" ;;
+wpctl)        echo "wireplumber" ;;
+pactl)        echo "libpulse (Arch) | pulseaudio-utils (Debian/Fedora)" ;;
+dbus-monitor) echo "dbus (Arch) | dbus-bin (Debian) | dbus-tools (Fedora)" ;;
+busctl)       echo "systemd" ;;
+inotifywait)  echo "inotify-tools" ;;
+pgrep)        echo "procps-ng (Arch/Fedora) | procps (Debian)" ;;
+notify-send)  echo "libnotify (Arch/Fedora) | libnotify-bin (Debian)" ;;
+pw-play)      echo "pipewire (Arch) | pipewire-bin (Debian) | pipewire-utils (Fedora)" ;;
+systemctl)    echo "systemd" ;;
+awk)          echo "gawk" ;;
+esac
+}
+
+REQUIRED_DEPS="mpd mpc wpctl systemctl awk"
+RECOMMENDED_DEPS="pactl dbus-monitor busctl inotifywait pgrep"
+OPTIONAL_DEPS="notify-send pw-play"
+
+missing_cmds() {
+for _bin in $1; do has_cmd "$_bin" || printf "%s " "$_bin"; done
+}
+
+# on / off / toggle
+cmd_toggle() {
+ACTION=$1
+shift
+QUIET=0
+for _arg in "$@"; do
+case $_arg in --quiet|-q) QUIET=1 ;; esac
+done
+
+if [ "$ACTION" = toggle ]; then
+if lock_exists; then ACTION=on; else ACTION=off; fi
+fi
+
+case $ACTION in
+on)
+remove_lock
+MSG="Low-Fi Radio On"; ICON=media-playback-start; VOL=0.6; SOUND=on ;;
+off)
+create_lock || { echo "lowfe: failed to create $MANUAL_LOCK" >&2; exit 1; }
+MSG="Low-Fi Radio Off"; ICON=media-playback-pause; VOL=0.5; SOUND=off ;;
+esac
+
+[ "$QUIET" -eq 1 ] && return 0
+
+# Confirmation sound
+if [ "$SOUND" = on ]; then
+SOUND_FILE="/usr/share/sounds/oxygen/stereo/audio-volume-change.ogg"
+[ -f "$SOUND_FILE" ] || SOUND_FILE="/usr/share/sounds/freedesktop/stereo/audio-volume-change.oga"
+else
+SOUND_FILE="/usr/share/sounds/oxygen/stereo/dialog-information.ogg"
+[ -f "$SOUND_FILE" ] || SOUND_FILE="/usr/share/sounds/freedesktop/stereo/dialog-information.oga"
+fi
+if has_cmd pw-play && [ -f "$SOUND_FILE" ]; then
+pw-play "$SOUND_FILE" --volume="$VOL" 2>/dev/null &
+fi
+
+if has_cmd notify-send; then
+notify-send -a "Lowfe" -t 1550 \
+            -h string:x-canonical-private-synchronous:lowfe-toggle \
+            -h string:transient:true \
+            --icon="$ICON" --urgency=low "$MSG"
+fi
+return 0
+}
+
+cmd_next() {
+mpc -q next 2>/dev/null || { echo "lowfe: Lowfe mpd is not responding (service active? check: lowfe status)" >&2; exit 1; }
+}
+
+# systemd user unit
+unit_content() {
+_pc=$(printf "%s" "$LOWFE_DIR/lowfe" | sed "s/%/%%/g")
+_pe=$(printf "%s" "$LOWFE_DIR/lowfe" | sed "s/%/%%/g; s/\\$/\$\$/g")
+cat <<EOF
+[Unit]
+Description=Lowfe - automatic lofi radio
+StartLimitIntervalSec=300
+StartLimitBurst=6
+After=pipewire.service pipewire-pulse.service wireplumber.service
+Wants=pipewire.service wireplumber.service
+PartOf=graphical-session.target
+ConditionPathExists=$_pc
+
+[Service]
+Type=simple
+ExecStart=/bin/sh "$_pe" daemon
+Restart=on-failure
+RestartSec=5
+# 75 = another daemon already running | 78 = invalid configuration (e.g. missing music directory)
+RestartPreventExitStatus=75 78
+TimeoutStopSec=20
+
+[Install]
+WantedBy=graphical-session.target
+EOF
+}
+
+user_systemd_ok() {
+has_cmd systemctl && systemctl --user show-environment >/dev/null 2>&1
+}
+
+# status consumed by the plasmoid, key=value, one per line
+collect_status() {
+if [ ! -f "$UNIT_FILE" ]; then
+S_UNIT=absent
+elif [ "$(unit_content)" = "$(cat "$UNIT_FILE" 2>/dev/null)" ]; then
+S_UNIT=ok
+else
+S_UNIT=stale
+fi
+
+S_SERVICE=""
+if has_cmd systemctl; then
+S_SERVICE=$(systemctl --user is-active "$LOWFE_UNIT" 2>/dev/null)
+fi
+[ -n "$S_SERVICE" ] || S_SERVICE=unknown
+
+if [ ! -d "$MUSIC_DIR" ]; then
+S_MUSIC=missing
+elif [ -z "$(ls -A "$MUSIC_DIR" 2>/dev/null | head -n 1)" ]; then
+S_MUSIC=empty
+else
+S_MUSIC=ok
+fi
+
+S_WHY=""
+if [ "$S_SERVICE" = active ] && [ -f "$RUNTIME_DIR/why" ]; then
+S_WHY=$(head -n 1 "$RUNTIME_DIR/why" 2>/dev/null)
+fi
+}
+
+cmd_status() {
+apply_config
+collect_status
+printf "version=%s\n" "$LOWFE_VERSION"
+printf "unit=%s\n" "$S_UNIT"
+printf "service=%s\n" "$S_SERVICE"
+printf "music=%s\n" "$S_MUSIC"
+printf "music_dir=%s\n" "$MUSIC_DIR"
+if lock_exists; then printf "radio=off\n"; else printf "radio=on\n"; fi
+printf "why=%s\n" "$S_WHY"
+}
+
+# WHYYYYY Deamon
+why_text() {
+case $1 in
+indexing:*)            echo "indexing music library (${1#indexing:} tracks so far)" ;;
+empty_library)         echo "no tracks found in music directory (after adding music: lowfe restart)" ;;
+locked:manual)         echo "manual pause active (run: lowfe on)" ;;
+locked:screen)         echo "screen locked" ;;
+pipewire_unavailable)  echo "PipeWire unavailable (wpctl not responding)" ;;
+external:*)            echo "other audio active: ${1#external:}" ;;
+waiting_silence)       echo "waiting for silence to start" ;;
+playing)               echo "playing" ;;
+"")                    echo "no information (is the daemon running?)" ;;
+*)                     echo "$1" ;;
+esac
+}
+
+# setup / uninstall / restart
+migrate_legacy() {
+if [ -f "$UNIT_DIR/$LOWFE_OLD_UNIT" ] || systemctl --user is-active --quiet "$LOWFE_OLD_UNIT" 2>/dev/null; then
+echo "Disabling legacy service ($LOWFE_OLD_UNIT), which used system mpd..."
+systemctl --user disable --now "$LOWFE_OLD_UNIT" >/dev/null 2>&1 \
+            || systemctl --user stop "$LOWFE_OLD_UNIT" >/dev/null 2>&1
+fi
+if [ -f "$OLD_LOCK" ] && [ ! -f "$MANUAL_LOCK" ]; then
+mkdir -p "$STATE_DIR" && mv -f "$OLD_LOCK" "$MANUAL_LOCK" \
+            && echo "Manual pause lock migrated to $MANUAL_LOCK"
+fi
+}
+
+sq() { printf "'%s'" "$(printf "%s" "$1" | sed "s/'/'\\''/g")"; }
+
+is_our_link() {   # wrapper generated by us, or old symlink pointing to this script
+    grep -q "^# lowfe-wrapper" "$BIN_LINK" 2>/dev/null && return 0
+    [ -L "$BIN_LINK" ] && [ "$(readlink -f "$BIN_LINK")" = "$LOWFE_DIR/lowfe" ]
+}
+
+install_link() {
+    mkdir -p "$(dirname "$BIN_LINK")" || return 0
+    if { [ -e "$BIN_LINK" ] || [ -L "$BIN_LINK" ]; } && ! is_our_link; then
+        echo "Warning: $BIN_LINK already exists and does not belong to Lowfe; left untouched."
+        return 0
+    fi
+    rm -f "$BIN_LINK"
+    {
+        printf "#!/bin/sh\n"
+        printf "# lowfe-wrapper (generated by \"lowfe setup\"; do not edit)\n"
+        printf "exec sh %s \"\$@\"\n" "$(sq "$LOWFE_DIR/lowfe")"
+    } > "$BIN_LINK" && chmod +x "$BIN_LINK" \
+        && echo "Command available at: $BIN_LINK (use in keyboard shortcut: $BIN_LINK toggle)"
+}
+
+cmd_setup() {
+    NOSTART=0
+    [ "$1" = "--no-start" ] && NOSTART=1
+
+    _req=$(missing_cmds "$REQUIRED_DEPS")
+    if [ -n "$_req" ]; then
+        echo "Missing required dependencies: $_req" >&2
+        for _bin in $_req; do echo "  - $_bin: $(package_hint "$_bin")" >&2; done
+        exit 1
+    fi
+    user_systemd_ok || { echo "User systemd is not available in this session." >&2; exit 1; }
+
+    migrate_legacy
+    mkdir -p "$UNIT_DIR" "$STATE_DIR" "$CONFIG_DIR" || exit 1
+    unit_content > "$UNIT_FILE.tmp" && mv -f "$UNIT_FILE.tmp" "$UNIT_FILE" || exit 1
+    systemctl --user daemon-reload
+    echo "Unit installed: $UNIT_FILE"
+    install_link
+
+    if [ "$NOSTART" -eq 1 ]; then
+        systemctl --user enable "$LOWFE_UNIT" >/dev/null 2>&1
+        echo "Service enabled (not started)."
+        return 0
+    fi
+
+    systemctl --user enable "$LOWFE_UNIT" >/dev/null 2>&1
+    systemctl --user reset-failed "$LOWFE_UNIT" >/dev/null 2>&1
+    if systemctl --user restart "$LOWFE_UNIT"; then
+        echo "Lowfe service active."
+    else
+        echo "Failed to start service. Check: journalctl --user -u $LOWFE_UNIT -e" >&2
+        exit 1
+    fi
+
+    apply_config
+    if [ ! -d "$MUSIC_DIR" ]; then
+        echo "Warning: music directory does not exist: $MUSIC_DIR"
+        echo "         Set yours in Configure > Service, or: lowfe config set MUSIC_DIR <folder>"
+    fi
+}
+
+cmd_uninstall() {
+    if has_cmd systemctl; then
+        systemctl --user disable --now "$LOWFE_UNIT" >/dev/null 2>&1
+    fi
+    rm -f "$UNIT_FILE"
+    has_cmd systemctl && systemctl --user daemon-reload
+    if { [ -e "$BIN_LINK" ] || [ -L "$BIN_LINK" ]; } && is_our_link; then
+        rm -f "$BIN_LINK"
+    fi
+    echo "Lowfe service removed."
+    echo "Configuration and data kept in $CONFIG_DIR and $STATE_DIR (delete if desired)."
+}
+
+cmd_restart() {
+    user_systemd_ok || { echo "User systemd is not available in this session." >&2; exit 1; }
+    systemctl --user reset-failed "$LOWFE_UNIT" >/dev/null 2>&1
+    if [ "$1" = "--no-block" ]; then
+        # enqueue restart and return immediately (systemd finishes on its own; safe if caller exits)
+        systemctl --user --no-block restart "$LOWFE_UNIT" || exit 1
+        echo "Restart requested."
+    else
+        systemctl --user restart "$LOWFE_UNIT" || exit 1
+        echo "Service restarted."
+    fi
+}
+
+# doctor
+audio_streams() {
+    wpctl status 2>/dev/null | awk -v ign="$AUDIO_IGNORE" '
+        BEGIN { n = split(ign, l, " "); for (i = 1; i <= n; i++) ignore[l[i]] = 1 }
+        /[0-9]+\./ && !/output_|input_|monitor_/ { app = $2 }
+        />/ && /\[active\]/ {
+            if (app != "" && !(app in seen)) {
+                seen[app] = 1
+                print "    " app (app in ignore ? "  (ignored)" : "  (counts as external audio)")
+            }
+        }'
+}
+
+add_problem() { PROBLEMS="$PROBLEMS  ! $1
+"; }
+add_warning() { WARNINGS="$WARNINGS  - $1
+"; }
+
+# Diagnostics, by default, short summary with only actionable items
+cmd_doctor() {
+    VERBOSE=0
+    case $1 in -v|--verbose) VERBOSE=1 ;; esac
+    apply_config
+    collect_status
+    PROBLEMS=""
+    WARNINGS=""
+
+    _req=$(missing_cmds "$REQUIRED_DEPS"); _req=$(echo $_req)
+    _rec=$(missing_cmds "$RECOMMENDED_DEPS"); _rec=$(echo $_rec)
+    _opt=$(missing_cmds "$OPTIONAL_DEPS");    _opt=$(echo $_opt)
+    for _bin in $_req; do add_problem "missing $_bin (package: $(package_hint "$_bin"))"; done
+    [ -z "$_rec" ] || add_warning "missing recommended dependencies: $_rec"
+    [ -z "$_opt" ] || add_warning "missing: $_opt (shortcut will have no sound/notification)"
+
+    case $S_UNIT in
+        absent) add_problem "service not installed (run: lowfe setup)"; _svc="not installed" ;;
+        stale)  add_problem "service unit outdated (run: lowfe setup)"; _svc="outdated" ;;
+        *)
+            case $S_SERVICE in
+                active)     _svc="active" ;;
+                activating) _svc="restarting"; add_warning "service is restarting (check: lowfe log)" ;;
+                failed)     _svc="failed"; add_problem "service failed (check: lowfe log)" ;;
+                inactive)   _svc="stopped"; add_problem "service is stopped (run: lowfe restart)" ;;
+                *)          _svc="$S_SERVICE" ;;
+            esac ;;
+    esac
+
+    MPD_OK=0
+    _queue=""
+    if has_cmd mpc && mpc -q status >/dev/null 2>&1; then
+        MPD_OK=1
+        _queue=$(mpc -f "" playlist 2>/dev/null | wc -l | tr -d " ")
+    fi
+    case $S_MUSIC in
+        missing) add_problem "music directory does not exist: $MUSIC_DIR (set in Configure -> Service)"; _mus="directory missing" ;;
+        empty)   add_warning "music directory is empty: $MUSIC_DIR"; _mus="empty directory" ;;
+        *)       if [ "$MPD_OK" -eq 1 ]; then _mus="$_queue tracks"; else _mus="directory ok"; fi ;;
+    esac
+    if [ "$S_SERVICE" = active ] && [ "$MPD_OK" -eq 0 ]; then
+        add_problem "mpd is not responding (check: lowfe log)"
+    fi
+
+    _output="-"
+    has_cmd mpd && _output=$(mpd_output)
+    if [ -f "$BAD_OUTPUTS" ]; then
+        _bad=$(tr "\n" " " < "$BAD_OUTPUTS"); _bad=$(echo $_bad)
+        [ -z "$_bad" ] || add_warning "audio outputs that previously crashed mpd: $_bad (delete $BAD_OUTPUTS to retry)"
+    fi
+    if has_cmd systemctl && systemctl --user is-active --quiet "$LOWFE_OLD_UNIT" 2>/dev/null; then
+        add_warning "legacy service ($LOWFE_OLD_UNIT) is active (run: lowfe setup)"
+    fi
+
+    if [ "$S_SERVICE" = active ]; then _radio=$(why_text "$S_WHY"); else _radio="-"; fi
+
+    echo "Lowfe $LOWFE_VERSION"
+    echo "  Service: $_svc"
+    echo "  Radio: $_radio"
+    echo "  Music: $_mus ($MUSIC_DIR)"
+    echo "  Audio output: $_output (MPD_OUTPUT=$MPD_OUTPUT)"
+    if [ -z "$PROBLEMS$WARNINGS" ]; then
+        echo "  All good."
+    fi
+    if [ -n "$PROBLEMS" ]; then echo "Problems:"; printf "%s" "$PROBLEMS"; fi
+    if [ -n "$WARNINGS" ]; then echo "Warnings:"; printf "%s" "$WARNINGS"; fi
+
+    if [ "$VERBOSE" -eq 1 ]; then
+        echo
+        echo "Details:"
+        has_cmd mpd && echo "  $(mpd --version 2>/dev/null | head -n 1)"
+        echo "  widget: $(head -n 1 "$STATE_FILE" 2>/dev/null)"
+        if [ "$MPD_OK" -eq 1 ]; then
+            mpc status 2>/dev/null | sed "s/^/  mpd: /"
+            mpc outputs 2>/dev/null | sed "s/^/  output: /"
+        fi
+        if has_cmd wpctl; then
+            _streams=$(audio_streams)
+            echo "  active audio streams:"
+            if [ -n "$_streams" ]; then printf "%s\n" "$_streams"; else echo "    none"; fi
+        fi
+        _mpd_log=$(mpd_relevant_log "$MPD_LOG" 10)
+        if [ -n "$_mpd_log" ]; then
+            echo "  mpd log (excluding plugin noise):"
+            printf "%s\n" "$_mpd_log" | sed "s/^/    /"
+        fi
+        if has_cmd journalctl; then
+            echo "  service log (lowfe log):"
+            cmd_log 20 | sed "s/^/    /"
+        fi
+    fi
+
+    [ -z "$PROBLEMS" ]
+}
+
+# Simple Log
+cmd_log() {
+    _num=${1:-40}
+    case $_num in ""|*[!0-9]*) _num=40 ;; esac
+    has_cmd journalctl || { echo "lowfe: journalctl not found" >&2; exit 1; }
+    journalctl --user -u "$LOWFE_UNIT" -n "$_num" --no-pager -o short-iso 2>/dev/null \
+        | sed "s/^\([^ ]*\) [^ ]* [^ ]*: /\1 /"
+}
+
+# config
+current_value() {   # file > default (ignores environment)
+    eval "_v=\${CF_$1:-}"
+    [ -n "$_v" ] || _v=$(default_value "$1")
+    printf "%s" "$_v"
+}
+
+cmd_config() {
+    SUB=${1:-list}
+    [ $# -gt 0 ] && shift
+    case $SUB in
+        list)
+            load_config
+            for _k in $CONFIG_KEYS; do printf "%s=%s\n" "$_k" "$(current_value "$_k")"; done ;;
+        get)
+            is_valid_key "$1" || { echo "lowfe: unknown key: $1" >&2; exit 2; }
+            load_config
+            current_value "$1"; echo ;;
+        set)
+            is_valid_key "$1" || { echo "lowfe: unknown key: $1" >&2; exit 2; }
+            [ $# -ge 2 ] || { echo "lowfe: usage: lowfe config set <KEY> <VALUE>" >&2; exit 2; }
+            if [ -n "$2" ] && ! is_valid_value "$1" "$2"; then
+                echo "lowfe: invalid value for $1: $2" >&2
+                exit 2
+            fi
+            save_config "$1" "$2" || { echo "lowfe: failed to write $CONFIG_FILE" >&2; exit 1; }
+            echo "$1 updated. Run 'lowfe restart' to apply." ;;
+        path) echo "$CONFIG_FILE" ;;
+        *) echo "lowfe: usage: lowfe config list|get|set|path" >&2; exit 2 ;;
+    esac
+}
+
+
+CMD=${1:-help}
+[ $# -gt 0 ] && shift
+case $CMD in
+    daemon)                exec sh "$LOWFE_DIR/lowfe-daemon.sh" ;;
+    on|off|toggle)         cmd_toggle "$CMD" "$@" ;;
+    next)                  cmd_next ;;
+    status)                cmd_status ;;
+    setup)                 cmd_setup "$@" ;;
+    uninstall)             cmd_uninstall ;;
+    restart)               cmd_restart "$@" ;;
+    doctor)                cmd_doctor "$@" ;;
+    log)                   cmd_log "$@" ;;
+    config)                cmd_config "$@" ;;
+    version|--version|-V)  echo "lowfe $LOWFE_VERSION" ;;
+    help|-h|--help)        usage ;;
+    *)                     usage >&2; exit 2 ;;
+esac
