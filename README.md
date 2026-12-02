@@ -1,12 +1,8 @@
-<div align="center">
-<img src="contents/icons/lowfe.svg" alt="Lowfe logo" width="128" height="128" />
-  
-# Lowfe
+# <img src="contents/icons/lowfe.svg" alt="" width="50" height="50" align="absmiddle" /> Lowfe
+
+[![KDE Store](https://img.shields.io/badge/KDE%20Store-Lowfe-1d99f3?logo=kde&logoColor=white)](https://store.kde.org/p/2383299/)
 
 An automatic Lo-Fi radio background daemon and KDE Plasma 6 widget powered by **MPD** and **MPC**. It stays hidden while you are listening to something else and quietly fades in your Lo-Fi playlist whenever your system goes silent.
-
-</div>
-
 
 ## Features
 
@@ -33,7 +29,7 @@ An automatic Lo-Fi radio background daemon and KDE Plasma 6 widget powered by **
 
 ## Setup
 
-1. Install the `.plasmoid` package (via **Add Widgets > Get New Widgets > Install From Local File** or `kpackagetool6 -t Plasma/Applet -i lowfe.plasmoid`).
+1. Install **Lowfe** from the [KDE Store](https://store.kde.org/p/2383299/), or install the `.plasmoid` package manually (via **Add Widgets > Get New Widgets > Install From Local File** or `kpackagetool6 -t Plasma/Applet -i lowfe.plasmoid`).
 2. Add **Lowfe** to your Plasma panel.
 3. Open the widget's **Configure > Service** tab, pick your music folder (defaults to `~/Music/Low-FI`), and click **Enable**.
 
