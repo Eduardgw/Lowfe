@@ -1,8 +1,7 @@
 <div align="center">
-
+<img src="contents/icons/lowfe.svg" alt="Lowfe logo" width="128" height="128" />
+  
 # Lowfe
-
-
 
 An automatic Lo-Fi radio background daemon and KDE Plasma 6 widget powered by **MPD** and **MPC**. It stays hidden while you are listening to something else and quietly fades in your Lo-Fi playlist whenever your system goes silent.
 
