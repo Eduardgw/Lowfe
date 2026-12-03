@@ -28,7 +28,7 @@ KCM.SimpleKCM {
         save();
     }
 
-    // Helper para converter decimal string ("0.4") <-> inteiro x10 (4) no SpinBox
+    // Helper to convert decimal
     function toDeci(val, fallback) {
         const n = parseFloat(val);
         return isNaN(n) ? fallback : Math.round(n * 10);
@@ -68,8 +68,6 @@ KCM.SimpleKCM {
             outputCombo.currentIndex = Math.max(0, outputCombo.indexOfValue(lowfe.cfg.MPD_OUTPUT));
             audioIgnoreField.text = lowfe.cfg.AUDIO_IGNORE || "";
             mprisIgnoreField.text = lowfe.cfg.MPRIS_IGNORE || "";
-
-            // Novas configurações expostas
             activityLimitSpin.value = parseInt(lowfe.cfg.ACTIVITY_LIMIT) || 160;
             hideDelaySpin.value = page.toDeci(lowfe.cfg.HIDE_DELAY, 5);
             audioHideDelaySpin.value = page.toDeci(lowfe.cfg.AUDIO_HIDE_DELAY, 140);
@@ -87,8 +85,6 @@ KCM.SimpleKCM {
             MPD_OUTPUT: String(outputCombo.currentValue),
             AUDIO_IGNORE: audioIgnoreField.text.trim(),
             MPRIS_IGNORE: mprisIgnoreField.text.trim(),
-
-            // Novas configurações
             ACTIVITY_LIMIT: String(activityLimitSpin.value),
             HIDE_DELAY: page.fromDeci(hideDelaySpin.value),
             AUDIO_HIDE_DELAY: page.fromDeci(audioHideDelaySpin.value),

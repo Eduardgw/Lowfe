@@ -9,7 +9,7 @@ import org.kde.plasma.plasma5support as Plasma5Support
 PlasmoidItem {
     id: widget
 
-    // Visível quando há lofi tocando (ou, opcionalmente, sempre) e também quando o serviço precisa de setup
+
     function computeStatus() {
         return (showWhenNoMedia || player.ready || player.showSetup) ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.HiddenStatus
     }

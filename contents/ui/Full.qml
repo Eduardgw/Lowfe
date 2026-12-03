@@ -26,16 +26,16 @@ Item {
     property int albumCoverRadius: plasmoid.configuration.fullAlbumCoverRadius
 
     // Override min width if visible content (e.g. playback controls) needs more space
-    readonly property int contentMinWidth: row.visible ? row.implicitWidth + 40 : 0
+    readonly property int contentMinWidth: playbackControlsVisible ? row.implicitWidth + 40 : 0
     readonly property int effectiveMinWidth: Math.min(Math.max(configMinWidth, contentMinWidth), maximumWidth)
 
-    // Primeiro uso / problema no serviço: o popup mostra a visão de setup no lugar do player
+    // The popup shows the setup view in place of the player
     readonly property bool showSetup: player.showSetup
     readonly property real contentHeight: showSetup ? setupView.implicitHeight : column.implicitHeight
 
     Layout.minimumWidth: effectiveMinWidth
     Layout.maximumWidth: maximumWidth
-    Layout.preferredWidth: showSetup ? Math.min(maximumWidth, Kirigami.Units.gridUnit * 18) : effectiveMinWidth
+    Layout.preferredWidth: effectiveMinWidth
     Layout.preferredHeight: contentHeight
     Layout.minimumHeight: contentHeight
     Layout.maximumHeight: contentHeight

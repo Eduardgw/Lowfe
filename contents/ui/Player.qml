@@ -19,10 +19,10 @@ QtObject {
     readonly property bool canPlay: ready
     readonly property bool canPause: ready
 
-    // Ponte com o CLI e com o serviço (instalação, status, configuração)
+    // CLI bridge
     property var service: LowfeService { pollInterval: 5000 }
 
-    // --- Primeiro uso / problemas: o widget só fica visível sem mídia quando algo precisa de ação ---
+
     readonly property bool showSetup: (service.needsSetup || service.indexing || service.emptyLibrary) && !ready
     readonly property string setupTitle: service.indexing ? i18n("Lowfe: indexing library…") : i18n("Lowfe: set up needed")
     readonly property string setupMessage: {
@@ -47,7 +47,7 @@ QtObject {
             return "";
         }
     }
-    // ação do botão principal ("" = nenhuma: o problema se resolve nas configurações)
+
     readonly property string setupActionLabel: {
         if (service.unit === "absent") return i18n("Enable Lowfe");
         if (service.unit === "stale") return i18n("Update service");
@@ -70,7 +70,7 @@ QtObject {
         ready = !!(title || artists || album);
     }
 
-    // Contrato com o daemon (ver lowfe-common.sh): $XDG_RUNTIME_DIR/lowfe/state
+    // Daemon contract
     property var poller: P5Support.DataSource {
         engine: "executable"
         interval: 1000
@@ -78,7 +78,7 @@ QtObject {
         onNewData: (source, data) => root.parse(data["stdout"])
     }
 
-    // "Pausar" = desligar o modo automático (trava); "tocar" = religá-lo. Quem decide é o CLI.
+
     function playPause() {
         service.run(playbackStatus === Mpris.PlaybackStatus.Playing ? "off --quiet" : "on --quiet");
     }
