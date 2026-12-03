@@ -7,7 +7,7 @@
             <default>view-media-track</default>
         </entry>
         <entry name="useAlbumCoverAsPanelIcon" type="Bool">
-            <default>false</default>
+            <default>true</default>
         </entry>
         <entry name="fallbackToIconWhenArtNotAvailable" type="Bool">
             <default>false</default>
@@ -19,10 +19,10 @@
             <default>200</default>
         </entry>
         <entry name="playPauseControlInPanel" type="Bool">
-            <default>true</default>
+            <default>false</default>
         </entry>
         <entry name="skipForwardControlInPanel" type="Bool">
-            <default>true</default>
+            <default>false</default>
         </entry>
         <entry name="songTextInPanel" type="Bool">
             <default>true</default>
@@ -73,7 +73,7 @@
             <default>200</default>
         </entry>
         <entry name="useSongTextFixedWidth" type="Bool">
-            <default>false</default>
+            <default>true</default>
         </entry>
         <entry name="fullViewTextScrollingSpeed" type="Int">
             <default>3</default>
