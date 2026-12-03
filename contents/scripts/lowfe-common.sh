@@ -3,14 +3,6 @@
 #
 # This file is sourced by both the CLI (lowfe) and the daemon (lowfe-daemon.sh).
 # It is the SINGLE source of truth for paths and default values.
-#
-# CONTRACT with the plasmoid (contents/ui/Player.qml):
-#   - State: $XDG_RUNTIME_DIR/lowfe/state
-#            format "state@@artist@@title@@album@@cover" (state: playing|paused|stopped)
-#            empty file = widget hidden. Written by the daemon, read-only for the plasmoid.
-#   - Lock:  $XDG_STATE_HOME/lowfe/manual_pause
-#            exists = radio turned off by the user. Created/removed only by the CLI.
-# If you change these paths or the format, update Player.qml accordingly.
 
 LOWFE_VERSION="0.1.3"
 LOWFE_UNIT="lowfe.service"
@@ -82,67 +74,67 @@ is_valid_value() {
         MUSIC_DIR)
             # double quotes and backslashes would break generated mpd.conf
             case $2 in *'"'*|*\*) return 1 ;; esac ;;
-VOLUME_MAX)
-case $2 in ""|*[!0-9]*) return 1 ;; esac
-[ "$2" -ge 1 ] && [ "$2" -le 100 ] || return 1 ;;
-SILENCE_DELAY|ACTIVITY_LIMIT|PIPEWIRE_WAIT)
-case $2 in ""|*[!0-9]*) return 1 ;; esac ;;
-HIDE_DELAY|HIDE_DELAY_AUDIO|DEBOUNCE)
-case $2 in ""|*[!0-9.]*|.*|*.|*.*.*) return 1 ;; esac ;;
-MPD_OUTPUT)
-case $2 in auto|pipewire|pulse|alsa|null) ;; *) return 1 ;; esac ;;
-LOG_LEVEL)
-case $2 in info|debug) ;; *) return 1 ;; esac ;;
-esac
-return 0
+        VOLUME_MAX)
+            case $2 in ""|*[!0-9]*) return 1 ;; esac
+            [ "$2" -ge 1 ] && [ "$2" -le 100 ] || return 1 ;;
+        SILENCE_DELAY|ACTIVITY_LIMIT|PIPEWIRE_WAIT)
+            case $2 in ""|*[!0-9]*) return 1 ;; esac ;;
+        HIDE_DELAY|HIDE_DELAY_AUDIO|DEBOUNCE)
+            case $2 in ""|*[!0-9.]*|.*|*.|*.*.*) return 1 ;; esac ;;
+        MPD_OUTPUT)
+            case $2 in auto|pipewire|pulse|alsa|null) ;; *) return 1 ;; esac ;;
+        LOG_LEVEL)
+            case $2 in info|debug) ;; *) return 1 ;; esac ;;
+    esac
+    return 0
 }
 
 # Reads config file into CF_<KEY> variables, last occurrence wins.
 load_config() {
-[ -f "$CONFIG_FILE" ] || return 0
-while IFS= read -r _line || [ -n "$_line" ]; do
-case $_line in ""|"#"*) continue ;; esac
-_key=${_line%%=*}
-[ "$_key" != "$_line" ] || continue
-_val=${_line#*=}
-is_valid_key "$_key" || continue
-is_valid_value "$_key" "$_val" || continue
-eval "CF_$_key=\$_val"
-done < "$CONFIG_FILE"
+    [ -f "$CONFIG_FILE" ] || return 0
+    while IFS= read -r _line || [ -n "$_line" ]; do
+        case $_line in ""|"#"*) continue ;; esac
+        _key=${_line%%=*}
+        [ "$_key" != "$_line" ] || continue
+        _val=${_line#*=}
+        is_valid_key "$_key" || continue
+        is_valid_value "$_key" "$_val" || continue
+        eval "CF_$_key=\$_val"
+    done < "$CONFIG_FILE"
 }
 
 apply_config() {
-load_config
-for _key in $CONFIG_KEYS; do
-eval "_val=\${$_key:-}"
-if [ -n "$_val" ] && is_valid_value "$_key" "$_val"; then
-continue
-fi
-eval "_val=\${CF_$_key:-}"
-[ -n "$_val" ] || _val=$(default_value "$_key")
-eval "$_key=\$_val"
-done
+    load_config
+    for _key in $CONFIG_KEYS; do
+        eval "_val=\${$_key:-}"
+        if [ -n "$_val" ] && is_valid_value "$_key" "$_val"; then
+            continue
+        fi
+        eval "_val=\${CF_$_key:-}"
+        [ -n "$_val" ] || _val=$(default_value "$_key")
+        eval "$_key=\$_val"
+    done
 }
 
 save_config() {
-mkdir -p "$CONFIG_DIR" || return 1
-_tmp="$CONFIG_FILE.tmp.$$"
-_found=0
-{
-if [ -f "$CONFIG_FILE" ]; then
-while IFS= read -r _line || [ -n "$_line" ]; do
-case $_line in
-"$1="*)
-if [ "$_found" -eq 0 ]; then
-printf "%s=%s\n" "$1" "$2"
-_found=1
-fi ;;
-*) printf "%s\n" "$_line" ;;
-esac
-done < "$CONFIG_FILE"
-fi
-[ "$_found" -eq 1 ] || printf "%s=%s\n" "$1" "$2"
-} > "$_tmp" && mv -f "$_tmp" "$CONFIG_FILE"
+    mkdir -p "$CONFIG_DIR" || return 1
+    _tmp="$CONFIG_FILE.tmp.$$"
+    _found=0
+    {
+        if [ -f "$CONFIG_FILE" ]; then
+            while IFS= read -r _line || [ -n "$_line" ]; do
+                case $_line in
+                    "$1="*)
+                        if [ "$_found" -eq 0 ]; then
+                            printf "%s=%s\n" "$1" "$2"
+                            _found=1
+                        fi ;;
+                    *) printf "%s\n" "$_line" ;;
+                esac
+            done < "$CONFIG_FILE"
+        fi
+        [ "$_found" -eq 1 ] || printf "%s=%s\n" "$1" "$2"
+    } > "$_tmp" && mv -f "$_tmp" "$CONFIG_FILE"
 }
 
 # Manual lock
@@ -154,45 +146,44 @@ remove_lock() { rm -f "$MANUAL_LOCK"; }
 is_bad_output()   { [ -f "$BAD_OUTPUTS" ] && grep -qx "$1" "$BAD_OUTPUTS"; }
 mark_bad_output() { mkdir -p "$STATE_DIR" && { is_bad_output "$1" || printf "%s\n" "$1" >> "$BAD_OUTPUTS"; }; }
 
-
 mpd_output() {
-if [ "$MPD_OUTPUT" != auto ]; then
-printf "%s" "$MPD_OUTPUT"
-return
-fi
-_plugins=$(mpd --version 2>/dev/null | awk '/^Output plugins:/ { getline; print; exit }')
-_has_pulse=0
-if command -v pactl >/dev/null 2>&1 && pactl info >/dev/null 2>&1; then _has_pulse=1; fi
-for _pass in 1 2; do
-for _out in pulse pipewire alsa; do
-case " $_plugins " in *" $_out "*) ;; *) continue ;; esac
-[ "$_out" = pulse ] && [ "$_has_pulse" -eq 0 ] && continue
-[ "$_pass" -eq 1 ] && is_bad_output "$_out" && continue
-printf "%s" "$_out"
-return
-done
-done
-printf "alsa"
+    if [ "$MPD_OUTPUT" != auto ]; then
+        printf "%s" "$MPD_OUTPUT"
+        return
+    fi
+    _plugins=$(mpd --version 2>/dev/null | awk '/^Output plugins:/ { getline; print; exit }')
+    _has_pulse=0
+    if command -v pactl >/dev/null 2>&1 && pactl info >/dev/null 2>&1; then _has_pulse=1; fi
+    for _pass in 1 2; do
+        for _out in pulse pipewire alsa; do
+            case " $_plugins " in *" $_out "*) ;; *) continue ;; esac
+            [ "$_out" = pulse ] && [ "$_has_pulse" -eq 0 ] && continue
+            [ "$_pass" -eq 1 ] && is_bad_output "$_out" && continue
+            printf "%s" "$_out"
+            return
+        done
+    done
+    printf "alsa"
 }
 
 # Generates mpd.conf from the current configuration.
 mpd_generate_conf() {
-mkdir -p "$RUNTIME_DIR" "$STATE_DIR" || return 1
-_out=$(mpd_output)
-USED_OUTPUT=$_out
-{
-printf "music_directory \"%s\"\n" "$MUSIC_DIR"
-printf "db_file \"%s\"\n" "$MPD_DB"
-printf "bind_to_address \"%s\"\n" "$MPD_SOCKET"
-printf "auto_update \"yes\"\n"
-printf "restore_paused \"no\"\n"
-printf "audio_output {\n    type \"%s\"\n    name \"Lowfe\"\n    mixer_type \"software\"\n}\n" "$_out"
-} > "$MPD_CONF"
+    mkdir -p "$RUNTIME_DIR" "$STATE_DIR" || return 1
+    _out=$(mpd_output)
+    USED_OUTPUT=$_out
+    {
+        printf "music_directory \"%s\"\n" "$MUSIC_DIR"
+        printf "db_file \"%s\"\n" "$MPD_DB"
+        printf "bind_to_address \"%s\"\n" "$MPD_SOCKET"
+        printf "auto_update \"yes\"\n"
+        printf "restore_paused \"no\"\n"
+        printf "audio_output {\n    type \"%s\"\n    name \"Lowfe\"\n    mixer_type \"software\"\n}\n" "$_out"
+    } > "$MPD_CONF"
 }
 
 # Relevant mpd log lines
 mpd_relevant_log() {
-_log_file=${1:-$MPD_LOG}
-[ -f "$_log_file" ] || return 0
-grep -viE "alsa lib|jack|fluidsynth|avahi|zeroconf|timidity|wildmidi|cannot connect to server|decoder plugin .* is unavailable|failed to open .*mpd\.db|^([0-9T:+-]+ )?(player|update|database|config|decoder):" "$_log_file" | tail -n "${2:-10}"
+    _log_file=${1:-$MPD_LOG}
+    [ -f "$_log_file" ] || return 0
+    grep -viE "alsa lib|jack|fluidsynth|avahi|zeroconf|timidity|wildmidi|cannot connect to server|decoder plugin .* is unavailable|failed to open .*mpd\.db|^([0-9T:+-]+ )?(player|update|database|config|decoder):" "$_log_file" | tail -n "${2:-10}"
 }
