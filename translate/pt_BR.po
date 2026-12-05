@@ -130,16 +130,16 @@ msgid "Fill available space in the panel"
 msgstr "Preencher o espaço livre no painel"
 
 msgid "Fill available space with playback controls"
-msgstr "Prencher espaço disponível com os controles de reprodução"
+msgstr "Preencher espaço disponível com os controles de reprodução"
 
 msgid "First line"
-msgstr "primeira linha"
+msgstr "Primeira linha"
 
 msgid "Font customization"
 msgstr "Personalização da fonte"
 
 msgid "Full View"
-msgstr "Visão completa"
+msgstr "Visão Completa"
 
 msgid "General"
 msgstr "Geral"
@@ -163,7 +163,7 @@ msgid "Icon customization"
 msgstr "Personalização do ícone"
 
 msgid "Icon:"
-msgstr "ícone"
+msgstr "Ícone"
 
 msgid ""
 "If the album name and the track title match, the album name will be hidden."
@@ -278,7 +278,7 @@ msgid "Right (Bottom for vertical panel)"
 msgstr "Direita (Inferior para painel vertical)"
 
 msgid "Round album cover"
-msgstr "Capa do álbum aredondada"
+msgstr "Capa do álbum arredondada"
 
 msgid "Running"
 msgstr "Em execução"
@@ -434,8 +434,7 @@ msgid "When text overflows:"
 msgstr "Quando o texto ultrapassar o tamanho máximo"
 
 msgid "Works only when the text is not scrolling and in the initial position"
-msgstr ""
-"Funciona apenas quando o texto não está rolando e está na posição inicial."
+msgstr "Funciona apenas quando o texto não está rolando e está na posição inicial."
 
 msgid "fixed width:"
 msgstr "largura fixa"

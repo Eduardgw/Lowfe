@@ -156,7 +156,7 @@ fi
 
 if [ ! -d "$MUSIC_DIR" ]; then
 S_MUSIC=missing
-elif [ -z "$(ls -A "$MUSIC_DIR" 2>/dev/null | head -n 1)" ]; then
+elif [ -z "$(find "$MUSIC_DIR" -mindepth 1 -maxdepth 1 2>/dev/null | head -n 1)" ]; then
 S_MUSIC=empty
 else
 S_MUSIC=ok
@@ -325,9 +325,9 @@ cmd_doctor() {
     PROBLEMS=""
     WARNINGS=""
 
-    _req=$(missing_cmds "$REQUIRED_DEPS"); _req=$(echo $_req)
-    _rec=$(missing_cmds "$RECOMMENDED_DEPS"); _rec=$(echo $_rec)
-    _opt=$(missing_cmds "$OPTIONAL_DEPS");    _opt=$(echo $_opt)
+    _req=$(missing_cmds "$REQUIRED_DEPS"); _req=${_req% }
+    _rec=$(missing_cmds "$RECOMMENDED_DEPS"); _rec=${_rec% }
+    _opt=$(missing_cmds "$OPTIONAL_DEPS");    _opt=${_opt% }
     for _bin in $_req; do add_problem "missing $_bin (package: $(package_hint "$_bin"))"; done
     [ -z "$_rec" ] || add_warning "missing recommended dependencies: $_rec"
     [ -z "$_opt" ] || add_warning "missing: $_opt (shortcut will have no sound/notification)"
@@ -363,7 +363,7 @@ cmd_doctor() {
     _output="-"
     has_cmd mpd && _output=$(mpd_output)
     if [ -f "$BAD_OUTPUTS" ]; then
-        _bad=$(tr "\n" " " < "$BAD_OUTPUTS"); _bad=$(echo $_bad)
+        _bad=$(awk 'NF { printf "%s%s", sep, $0; sep=" " }' "$BAD_OUTPUTS")
         [ -z "$_bad" ] || add_warning "audio outputs that previously crashed mpd: $_bad (delete $BAD_OUTPUTS to retry)"
     fi
     if has_cmd systemctl && systemctl --user is-active --quiet "$LOWFE_OLD_UNIT" 2>/dev/null; then

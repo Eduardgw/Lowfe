@@ -440,6 +440,7 @@ on_screen_changed() {
 is_mpris_ignored() {
     set -f
     for PATTERN in $MPRIS_IGNORE; do
+        # shellcheck disable=SC2254
         case $1 in
             $PATTERN) set +f; return 0 ;;
         esac
@@ -601,6 +602,7 @@ shutdown_service() {
     if command -v pgrep >/dev/null 2>&1; then
         PID_LIST=""
         collect_children $$
+        # shellcheck disable=SC2086
         [ -n "$PID_LIST" ] && kill $PID_LIST 2>/dev/null
     fi
 

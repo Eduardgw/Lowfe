@@ -1,6 +1,6 @@
 # shellcheck shell=sh
 # Lowfe - shared definitions (paths, configuration, lock, mpd).
-#
+# shellcheck disable=SC2034
 # This file is sourced by both the CLI (lowfe) and the daemon (lowfe-daemon.sh).
 # It is the SINGLE source of truth for paths and default values.
 
