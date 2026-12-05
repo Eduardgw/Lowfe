@@ -1,0 +1,881 @@
+# Simplified Chinese translations for Lowfe (based on plasmusic-toolbar).
+# Copyright (C) 2026 THE plasmusic-toolbar'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Lowfe package.
+# Automatically generated, 2026.
+# Lowfe-specific strings machine-translated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: com.explosionlab.lowfe\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 23:44-0300\n"
+"PO-Revision-Date: 2026-08-02 07:43+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: contents/config/config.qml:6 contents/ui/config/Service.qml:111
+#, kde-format
+msgid "Service"
+msgstr "服务"
+
+#: contents/config/config.qml:11
+#, kde-format
+msgid "General"
+msgstr "常规"
+
+#: contents/config/config.qml:16
+#, kde-format
+msgid "Panel View"
+msgstr "面板视图"
+
+#: contents/config/config.qml:21
+#, kde-format
+msgid "Full View"
+msgstr "完整视图"
+
+#: contents/ui/Full.qml:148 contents/ui/config/Service.qml:133
+#, kde-format
+msgid "Diagnose"
+msgstr "诊断"
+
+#: contents/ui/Full.qml:156
+#, kde-format
+msgid "Settings…"
+msgstr "设置…"
+
+#: contents/ui/Player.qml:27
+#, kde-format
+msgid "Lowfe: indexing library…"
+msgstr "Lowfe：正在索引音乐库…"
+
+#: contents/ui/Player.qml:27
+#, kde-format
+msgid "Lowfe: set up needed"
+msgstr "Lowfe：需要配置"
+
+#: contents/ui/Player.qml:31
+#, kde-format
+msgid "The Lowfe helper script could not be run."
+msgstr "无法运行 Lowfe 辅助脚本。"
+
+#: contents/ui/Player.qml:33
+#, kde-format
+msgid ""
+"The Lowfe background service is not set up yet. It plays lofi on its own "
+"when nothing else is playing."
+msgstr ""
+"Lowfe 后台服务尚未配置。当没有其他媒体播放时，它会自动播放 lofi 音乐。"
+
+#: contents/ui/Player.qml:35
+#, kde-format
+msgid "The Lowfe service needs to be updated."
+msgstr "Lowfe 服务需要更新。"
+
+#: contents/ui/Player.qml:37
+#, kde-format
+msgid "Music folder not found: %1"
+msgstr "未找到音乐文件夹：%1"
+
+#: contents/ui/Player.qml:39
+#, kde-format
+msgid "The music folder is empty: %1"
+msgstr "音乐文件夹为空：%1"
+
+#: contents/ui/Player.qml:41
+#, kde-format
+msgid "No playable tracks were found in %1."
+msgstr "在 %1 中未找到可播放的曲目。"
+
+#: contents/ui/Player.qml:43
+#, kde-format
+msgid ""
+"Indexing your music library… %1 tracks found so far. The first time can take "
+"a while."
+msgstr ""
+"正在索引您的音乐库… 目前已找到 %1 首曲目。首次索引可能需要一些时间。"
+
+#: contents/ui/Player.qml:45
+#, kde-format
+msgid "The Lowfe service failed to start."
+msgstr "Lowfe 服务启动失败。"
+
+#: contents/ui/Player.qml:52
+#, kde-format
+msgid "Enable Lowfe"
+msgstr "启用 Lowfe"
+
+#: contents/ui/Player.qml:53
+#, kde-format
+msgid "Update service"
+msgstr "更新服务"
+
+#: contents/ui/Player.qml:54
+#, kde-format
+msgid "Restart service"
+msgstr "重启服务"
+
+#: contents/ui/config/Compact.qml:48 contents/ui/config/Full.qml:38
+#, kde-format
+msgid "Layout"
+msgstr "布局"
+
+#: contents/ui/config/Compact.qml:52
+#, kde-format
+msgid "Fill available space in the panel"
+msgstr "填充面板中的可用空间"
+
+#: contents/ui/config/Compact.qml:58
+#, kde-format
+msgid ""
+"The widget fills all available width in the horizontal panel (or height in "
+"the vertical panel);  the icon is aligned to the left (or top) and the "
+"playback controls are aligned to the right (or bottom); The song text can be "
+"positioned based on user preference."
+msgstr ""
+"该小部件会填满水平面板的全部可用宽度（或垂直面板的全部可用高度）；图标靠左"
+"（或靠上）对齐，播放控制靠右（或靠下）对齐；歌曲文本可根据用户偏好调整位置。"
+
+#: contents/ui/config/Compact.qml:69 contents/ui/config/Full.qml:52
+#, kde-format
+msgid "Song text alignment:"
+msgstr "歌曲文本对齐："
+
+#: contents/ui/config/Compact.qml:70
+#, kde-format
+msgid "Left (Top for vertical panel)"
+msgstr "左（垂直面板中为顶部）"
+
+#: contents/ui/config/Compact.qml:81 contents/ui/config/Full.qml:65
+#, kde-format
+msgid "Center"
+msgstr "居中"
+
+#: contents/ui/config/Compact.qml:92
+#, kde-format
+msgid "Right (Bottom for vertical panel)"
+msgstr "右（垂直面板中为底部）"
+
+#: contents/ui/config/Compact.qml:104
+#, kde-format
+msgid "Show icon:"
+msgstr "显示图标："
+
+#: contents/ui/config/Compact.qml:109 contents/ui/config/Full.qml:90
+#, kde-format
+msgid "Show song text"
+msgstr "显示歌曲文本"
+
+#: contents/ui/config/Compact.qml:114
+#, kde-format
+msgid "Show play/pause control"
+msgstr "显示播放/暂停控制"
+
+#: contents/ui/config/Compact.qml:119
+#, kde-format
+msgid "Show skip forward control"
+msgstr "显示下一首控制"
+
+#: contents/ui/config/Compact.qml:124
+#, kde-format
+msgid "Icon customization"
+msgstr "图标自定义"
+
+#: contents/ui/config/Compact.qml:129
+#, kde-format
+msgid "Icon:"
+msgstr "图标："
+
+#: contents/ui/config/Compact.qml:138 contents/ui/config/Compact.qml:474
+#, kde-format
+msgid "Size:"
+msgstr "大小："
+
+#: contents/ui/config/Compact.qml:143
+#, kde-format
+msgid "Use album cover as icon"
+msgstr "使用专辑封面作为图标"
+
+#: contents/ui/config/Compact.qml:149
+#, kde-format
+msgid "Fallback to icon if cover is not available"
+msgstr "无封面时回退为图标"
+
+#: contents/ui/config/Compact.qml:159 contents/ui/config/Full.qml:175
+#, kde-format
+msgid "Album cover radius:"
+msgstr "专辑封面圆角："
+
+#: contents/ui/config/Compact.qml:164
+#, kde-format
+msgid "Song text customization"
+msgstr "歌曲文本自定义"
+
+#: contents/ui/config/Compact.qml:175 contents/ui/config/Full.qml:191
+#, kde-format
+msgid "Song title position:"
+msgstr "歌曲标题位置："
+
+#: contents/ui/config/Compact.qml:176 contents/ui/config/Compact.qml:223
+#: contents/ui/config/Compact.qml:268 contents/ui/config/Full.qml:192
+#: contents/ui/config/Full.qml:239 contents/ui/config/Full.qml:284
+#, kde-format
+msgid "Hidden"
+msgstr "隐藏"
+
+#: contents/ui/config/Compact.qml:187 contents/ui/config/Compact.qml:234
+#: contents/ui/config/Compact.qml:279 contents/ui/config/Full.qml:203
+#: contents/ui/config/Full.qml:250 contents/ui/config/Full.qml:295
+#, kde-format
+msgid "First line"
+msgstr "第一行"
+
+#: contents/ui/config/Compact.qml:198 contents/ui/config/Compact.qml:245
+#: contents/ui/config/Compact.qml:290 contents/ui/config/Full.qml:214
+#: contents/ui/config/Full.qml:261 contents/ui/config/Full.qml:306
+#, kde-format
+msgid "Second line"
+msgstr "第二行"
+
+#: contents/ui/config/Compact.qml:222 contents/ui/config/Full.qml:238
+#, kde-format
+msgid "Artists position:"
+msgstr "艺术家位置："
+
+#: contents/ui/config/Compact.qml:267 contents/ui/config/Full.qml:283
+#, kde-format
+msgid "Album title position:"
+msgstr "专辑标题位置："
+
+#: contents/ui/config/Compact.qml:301 contents/ui/config/Full.qml:317
+#, kde-format
+msgid "Hide album name for singles:"
+msgstr "单曲时隐藏专辑名："
+
+#: contents/ui/config/Compact.qml:307 contents/ui/config/Full.qml:323
+#, kde-format
+msgid ""
+"If the album name and the track title match, the album name will be hidden."
+msgstr "如果专辑名与曲目标题相同，则隐藏专辑名。"
+
+#: contents/ui/config/Compact.qml:320
+#, kde-format
+msgid "Use fixed width"
+msgstr "使用固定宽度"
+
+#: contents/ui/config/Compact.qml:327
+#, kde-format
+msgid "fixed width:"
+msgstr "固定宽度："
+
+#: contents/ui/config/Compact.qml:335
+#, kde-format
+msgid "max width:"
+msgstr "最大宽度："
+
+#: contents/ui/config/Compact.qml:345
+#, kde-format
+msgid "Truncated text style:"
+msgstr "截断文本样式："
+
+#: contents/ui/config/Compact.qml:346
+#, kde-format
+msgid "Works only when the text is not scrolling and in the initial position"
+msgstr "仅在文本不滚动且处于初始位置时生效"
+
+#: contents/ui/config/Compact.qml:355
+#, kde-format
+msgid "Elide"
+msgstr "省略"
+
+#: contents/ui/config/Compact.qml:366
+#, kde-format
+msgid "Fade out"
+msgstr "淡出"
+
+#: contents/ui/config/Compact.qml:377
+#, kde-format
+msgid "None"
+msgstr "无"
+
+#: contents/ui/config/Compact.qml:389 contents/ui/config/Full.qml:330
+#, kde-format
+msgid "Text scrolling"
+msgstr "文本滚动"
+
+#: contents/ui/config/Compact.qml:394
+#, kde-format
+msgid "Enabled"
+msgstr "启用"
+
+#: contents/ui/config/Compact.qml:403 contents/ui/config/Full.qml:339
+#, kde-format
+msgid "Speed:"
+msgstr "速度："
+
+#: contents/ui/config/Compact.qml:413
+#, kde-format
+msgid "When text overflows:"
+msgstr "文本溢出时："
+
+#: contents/ui/config/Compact.qml:415
+#, kde-format
+msgid "Always scroll"
+msgstr "始终滚动"
+
+#: contents/ui/config/Compact.qml:428
+#, kde-format
+msgid "Scroll only on mouse over"
+msgstr "仅在鼠标悬停时滚动"
+
+#: contents/ui/config/Compact.qml:441
+#, kde-format
+msgid "Always scroll except on mouse over"
+msgstr "始终滚动（鼠标悬停时除外）"
+
+#: contents/ui/config/Compact.qml:454
+#, kde-format
+msgid "Pause scrolling while media is not playing"
+msgstr "媒体未播放时暂停滚动"
+
+#: contents/ui/config/Compact.qml:459
+#, kde-format
+msgid "Reset position when scrolling is paused"
+msgstr "滚动暂停时重置位置"
+
+#: contents/ui/config/Compact.qml:465
+#, kde-format
+msgid "Playback controls customization"
+msgstr "播放控制自定义"
+
+#: contents/ui/config/Compact.qml:478
+#, kde-format
+msgid "Space between controls"
+msgstr "控制按钮间距"
+
+#: contents/ui/config/Compact.qml:483 contents/ui/config/Full.qml:344
+#, kde-format
+msgid "Background"
+msgstr "背景"
+
+#: contents/ui/config/Compact.qml:487
+#, kde-format
+msgid "Colors from album cover"
+msgstr "从专辑封面取色"
+
+#: contents/ui/config/Compact.qml:495
+#, kde-format
+msgid "Use album cover as icon should be checked for background to work."
+msgstr "背景功能需要勾选“使用专辑封面作为图标”。"
+
+#: contents/ui/config/Compact.qml:506
+#, kde-format
+msgid "Background radius:"
+msgstr "背景圆角："
+
+#: contents/ui/config/Compact.qml:511
+#, kde-format
+msgid "Hover tooltip"
+msgstr "悬停工具提示"
+
+#: contents/ui/config/Compact.qml:516
+#, kde-format
+msgid "Hide player control keybinds in tooltip"
+msgstr "在工具提示中隐藏播放器控制快捷键"
+
+#: contents/ui/config/ConfigIcon.qml:49
+#, kde-format
+msgctxt "@item:inmenu Open icon chooser dialog"
+msgid "Choose..."
+msgstr "选择…"
+
+#: contents/ui/config/ConfigIcon.qml:54
+#, kde-format
+msgctxt "@item:inmenu Reset icon to default"
+msgid "Clear Icon"
+msgstr "清除图标"
+
+#: contents/ui/config/Full.qml:43
+#, kde-format
+msgid "Show album cover"
+msgstr "显示专辑封面"
+
+#: contents/ui/config/Full.qml:53
+#, kde-format
+msgid "Left"
+msgstr "左"
+
+#: contents/ui/config/Full.qml:77
+#, kde-format
+msgid "Right"
+msgstr "右"
+
+#: contents/ui/config/Full.qml:95
+#, kde-format
+msgid "Show playback controls"
+msgstr "显示播放控制"
+
+#: contents/ui/config/Full.qml:99
+#, kde-format
+msgid "Fill available space with playback controls"
+msgstr "用播放控制填充可用空间"
+
+#: contents/ui/config/Full.qml:105
+#, kde-format
+msgid ""
+"When enabled, playback controls are spread across the full width of the "
+"widget. When disabled, they are grouped together in the center."
+msgstr "启用后，播放控制将分布在小部件的整个宽度上；禁用时则集中在中间。"
+
+#: contents/ui/config/Full.qml:112
+#, kde-format
+msgid "Minimum resizable width:"
+msgstr "最小可调整宽度："
+
+#: contents/ui/config/Full.qml:120
+#, kde-format
+msgid "Maximum resizable width:"
+msgstr "最大可调整宽度："
+
+#: contents/ui/config/Full.qml:128
+#, kde-format
+msgid "Album cover"
+msgstr "专辑封面"
+
+#: contents/ui/config/Full.qml:132
+#, kde-format
+msgid "Album placeholder:"
+msgstr "专辑占位图："
+
+#: contents/ui/config/Full.qml:135 contents/ui/config/General.qml:33
+#, kde-format
+msgid "Choose…"
+msgstr "选择…"
+
+#: contents/ui/config/Full.qml:143 contents/ui/config/Service.qml:350
+#, kde-format
+msgid "Clear"
+msgstr "清除"
+
+#: contents/ui/config/Full.qml:164
+#, kde-format
+msgid "Round album cover"
+msgstr "圆形专辑封面"
+
+#: contents/ui/config/Full.qml:180
+#, kde-format
+msgid "Song Text Customization"
+msgstr "歌曲文本自定义"
+
+#: contents/ui/config/Full.qml:353
+#, kde-format
+msgid "Background (desktop widget only):"
+msgstr "背景（仅桌面小部件）："
+
+#: contents/ui/config/Full.qml:355
+#, kde-format
+msgid "Standard"
+msgstr "标准"
+
+#: contents/ui/config/Full.qml:371
+#, kde-format
+msgid "Transparent"
+msgstr "透明"
+
+#: contents/ui/config/Full.qml:382
+#, kde-format
+msgid "Transparent (Shadow content)"
+msgstr "透明（阴影内容）"
+
+#: contents/ui/config/Full.qml:399
+#, kde-format
+msgid "Use album cover as background"
+msgstr "使用专辑封面作为背景"
+
+#: contents/ui/config/Full.qml:401
+#, kde-format
+msgid "(Experimental feature)"
+msgstr "（实验性功能）"
+
+#: contents/ui/config/General.qml:22
+#, kde-format
+msgid "Font customization"
+msgstr "字体自定义"
+
+#: contents/ui/config/General.qml:26
+#, kde-format
+msgid "Custom font:"
+msgstr "自定义字体："
+
+#: contents/ui/config/General.qml:44
+#, kde-format
+msgid "%1pt %2"
+msgstr "%1pt %2"
+
+#: contents/ui/config/General.qml:51
+#, kde-format
+msgid "No media found behavior"
+msgstr "未找到媒体时的行为"
+
+#: contents/ui/config/General.qml:56
+#, kde-format
+msgid "Show widget when no media found"
+msgstr "未找到媒体时显示小部件"
+
+#: contents/ui/config/General.qml:61
+#, kde-format
+msgid "Text displayed when no media found:"
+msgstr "未找到媒体时显示的文本："
+
+#: contents/ui/config/General.qml:68
+#, kde-format
+msgid "Choose a Font"
+msgstr "选择字体"
+
+#: contents/ui/config/Service.qml:42
+#, kde-format
+msgid "Checking…"
+msgstr "正在检查…"
+
+#: contents/ui/config/Service.qml:45
+#, kde-format
+msgid "Not set up"
+msgstr "未配置"
+
+#: contents/ui/config/Service.qml:47
+#, kde-format
+msgid "Needs an update"
+msgstr "需要更新"
+
+#: contents/ui/config/Service.qml:49
+#, kde-format
+msgid "The helper script could not be run"
+msgstr "无法运行辅助脚本"
+
+#: contents/ui/config/Service.qml:53
+#, kde-format
+msgid "Running"
+msgstr "正在运行"
+
+#: contents/ui/config/Service.qml:55
+#, kde-format
+msgid "Failed"
+msgstr "失败"
+
+#: contents/ui/config/Service.qml:57
+#, kde-format
+msgid "Stopped"
+msgstr "已停止"
+
+#: contents/ui/config/Service.qml:115
+#, kde-format
+msgid "Status:"
+msgstr "状态："
+
+#: contents/ui/config/Service.qml:121
+#, kde-format
+msgid "Enable"
+msgstr "启用"
+
+#: contents/ui/config/Service.qml:121
+#, kde-format
+msgid "Restart"
+msgstr "重启"
+
+#: contents/ui/config/Service.qml:127
+#, kde-format
+msgid "Disable"
+msgstr "禁用"
+
+#: contents/ui/config/Service.qml:139
+#, kde-format
+msgid "Logs"
+msgstr "日志"
+
+#: contents/ui/config/Service.qml:148
+#, kde-format
+msgid "Music"
+msgstr "音乐"
+
+#: contents/ui/config/Service.qml:152
+#, kde-format
+msgid "Music folder:"
+msgstr "音乐文件夹："
+
+#: contents/ui/config/Service.qml:166
+#, kde-format
+msgid "All the music inside this folder becomes the radio playlist."
+msgstr "此文件夹中的所有音乐都将成为电台播放列表。"
+
+#: contents/ui/config/Service.qml:173
+#, kde-format
+msgid "Behaviour"
+msgstr "行为"
+
+#: contents/ui/config/Service.qml:179
+#, kde-format
+msgid "Maximum volume:"
+msgstr "最大音量："
+
+#: contents/ui/config/Service.qml:191
+#, kde-format
+msgid "Start after silence of (seconds):"
+msgstr "静音多久后启动（秒）："
+
+#: contents/ui/config/Service.qml:200
+#, kde-format
+msgid "Reset track after external audio (seconds):"
+msgstr "外部音频播放多久后重置曲目（秒）："
+
+#: contents/ui/config/Service.qml:210
+#, kde-format
+msgid "Audio output:"
+msgstr "音频输出："
+
+#: contents/ui/config/Service.qml:214
+#, kde-format
+msgid "Automatic"
+msgstr "自动"
+
+#: contents/ui/config/Service.qml:223
+#, kde-format
+msgid ""
+"Automatic tries PulseAudio, then PipeWire, then ALSA, skipping outputs that "
+"made the player crash."
+msgstr ""
+"自动模式会依次尝试 PulseAudio、PipeWire 和 ALSA，并跳过曾导致播放器崩溃的输出。"
+
+#: contents/ui/config/Service.qml:234
+#, kde-format
+msgid "Ignored audio apps:"
+msgstr "忽略的音频应用："
+
+#: contents/ui/config/Service.qml:239
+#, kde-format
+msgid "Space-separated names. Sounds from these apps do not stop the radio."
+msgstr "以空格分隔的名称。来自这些应用的声音不会停止电台播放。"
+
+#: contents/ui/config/Service.qml:247
+#, kde-format
+msgid "Ignored media players:"
+msgstr "忽略的媒体播放器："
+
+#: contents/ui/config/Service.qml:253
+#, kde-format
+msgid "Advanced"
+msgstr "高级"
+
+#: contents/ui/config/Service.qml:258
+#, kde-format
+msgid "Show advanced timing and logging options"
+msgstr "显示高级计时与日志选项"
+
+#: contents/ui/config/Service.qml:266
+#, kde-format
+msgid "Hide delay on manual pause (seconds):"
+msgstr "手动暂停时的隐藏延迟（秒）："
+
+#: contents/ui/config/Service.qml:279
+#, kde-format
+msgid "Hide delay on external audio (seconds):"
+msgstr "外部音频播放时的隐藏延迟（秒）："
+
+#: contents/ui/config/Service.qml:292
+#, kde-format
+msgid "Audio event debounce (seconds):"
+msgstr "音频事件防抖时间（秒）："
+
+#: contents/ui/config/Service.qml:305
+#, kde-format
+msgid "PipeWire startup timeout (seconds):"
+msgstr "PipeWire 启动超时时间（秒）："
+
+#: contents/ui/config/Service.qml:315
+#, kde-format
+msgid "Daemon log level:"
+msgstr "守护进程日志级别："
+
+#: contents/ui/config/Service.qml:319
+#, kde-format
+msgid "Info (default)"
+msgstr "信息（默认）"
+
+#: contents/ui/config/Service.qml:320
+#, kde-format
+msgid "Debug (verbose)"
+msgstr "调试（详细）"
+
+#: contents/ui/config/Service.qml:325
+#, kde-format
+msgid "Save and restart service"
+msgstr "保存并重启服务"
+
+#: contents/ui/config/Service.qml:337
+#, kde-format
+msgid "Output:"
+msgstr "输出："
+
+#: contents/ui/config/Service.qml:341
+#, kde-format
+msgid "Copy"
+msgstr "复制"
+
+#: contents/ui/config/Service.qml:375
+#, kde-format
+msgid "Choose the folder with your lofi music"
+msgstr "选择存放 lofi 音乐的文件夹"
+
+#: contents/ui/main.qml:28
+#, kde-format
+msgid "No media playing"
+msgstr "没有正在播放的媒体"
+
+#: contents/ui/main.qml:33
+#, kde-format
+msgctxt "%1 is the media artist/author and %2 is the player name"
+msgid "by %1 (%2)"
+msgstr "来自 %1（%2）"
+
+#: contents/ui/main.qml:34
+#, kde-format
+msgctxt "%1 is the player name"
+msgid "%1"
+msgstr "%1"
+
+#: contents/ui/main.qml:36
+#, kde-format
+msgid "Middle-click to pause"
+msgstr "中键单击暂停"
+
+#: contents/ui/main.qml:36
+#, kde-format
+msgid "Middle-click to play"
+msgstr "中键单击播放"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Choose player automatically"
+#~ msgstr "自动选择播放器"
+
+#, kde-format
+#~ msgid "Bring player to the front"
+#~ msgstr "将播放器置顶"
+
+#, kde-format
+#~ msgid "This player can't be raised"
+#~ msgstr "无法置顶此播放器"
+
+#, kde-format
+#~ msgid "Show skip backward control"
+#~ msgstr "显示上一首控制"
+
+#, kde-format
+#~ msgid "Media progress"
+#~ msgstr "媒体播放进度"
+
+#, kde-format
+#~ msgid "Show progress bar"
+#~ msgstr "显示进度条"
+
+#, kde-format
+#~ msgid "Song text position:"
+#~ msgstr "歌曲文本位置："
+
+#, kde-format
+#~ msgid "Above progress bar"
+#~ msgstr "进度条上方"
+
+#, kde-format
+#~ msgid "Under progress bar"
+#~ msgstr "进度条下方"
+
+#, kde-format
+#~ msgid "Show volume control"
+#~ msgstr "显示音量控制"
+
+#, kde-format
+#~ msgid "Show shuffle control"
+#~ msgstr "显示随机播放控制"
+
+#, kde-format
+#~ msgid "Show loop control"
+#~ msgstr "显示循环控制"
+
+#, kde-format
+#~ msgid "Show media player selector"
+#~ msgstr "显示媒体播放器选择器"
+
+#, kde-format
+#~ msgid ""
+#~ "Disabled when a preferred player is selected under General > Playback "
+#~ "Source. Only works when 'Choose automatically' is selected."
+#~ msgstr ""
+#~ "在“常规 > 播放源”中选择了首选播放器时禁用。仅在选择了“自动选择”时有效。"
+
+#, kde-format
+#~ msgid "Hide album art tooltip"
+#~ msgstr "隐藏专辑封面工具提示"
+
+#, kde-format
+#~ msgid "Playback source"
+#~ msgstr "播放源"
+
+#, kde-format
+#~ msgid "Player:"
+#~ msgstr "播放器："
+
+#, kde-format
+#~ msgid "Choose automatically"
+#~ msgstr "自动选择"
+
+#, kde-format
+#~ msgid ""
+#~ "The player will be chosen automatically based on the currently playing "
+#~ "song. If two or more players are playing at the same time, the widget "
+#~ "will choose the one that started playing first."
+#~ msgstr ""
+#~ "将根据当前正在播放的歌曲自动选择播放器。如果两个或多个播放器同时播放，小部"
+#~ "件将选择最先开始播放的那个。"
+
+#, kde-format
+#~ msgid "Always:"
+#~ msgstr "始终："
+
+#, kde-format
+#~ msgid "None selected"
+#~ msgstr "未选择"
+
+#, kde-format
+#~ msgid "%1 players selected"
+#~ msgstr "已选择 %1 个播放器"
+
+#, kde-format
+#~ msgid ""
+#~ "Always display information from the selected player, if it's not running "
+#~ "the widget will be hidden. In the dropdown you can choose between all the "
+#~ "players that are currently running, if you can't find the one you want, "
+#~ "open the player application and reload the list with reload button."
+#~ msgstr ""
+#~ "始终显示所选播放器的信息；如果它未运行，小部件将被隐藏。你可以在下拉列表中"
+#~ "选择当前正在运行的所有播放器；如果找不到想要的播放器，请打开播放器应用，然"
+#~ "后点击重新加载按钮刷新列表。"
+
+#, kde-format
+#~ msgid "Controls behaviour"
+#~ msgstr "控制行为"
+
+#, kde-format
+#~ msgid "Volume step:"
+#~ msgstr "音量步进："
+
+#, kde-format
+#~ msgid "Scroll to adjust volume"
+#~ msgstr "滚动调节音量"
+
+#, kde-format
+#~ msgid "Ctrl+Click to bring player to the front"
+#~ msgstr "Ctrl+单击将播放器置顶"
