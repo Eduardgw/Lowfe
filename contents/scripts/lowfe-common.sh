@@ -4,7 +4,7 @@
 # This file is sourced by both the CLI (lowfe) and the daemon (lowfe-daemon.sh).
 # It is the SINGLE source of truth for paths and default values.
 
-LOWFE_VERSION="0.1.3"
+LOWFE_VERSION="2.0.1"
 LOWFE_UNIT="lowfe.service"
 LOWFE_OLD_UNIT="lowfe-radio.service"   # pre-plasmoid service (migrated by "setup")
 

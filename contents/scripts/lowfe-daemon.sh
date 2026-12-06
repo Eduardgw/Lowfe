@@ -16,7 +16,13 @@ SLOW_SPEED=0.20
 # Log levels (journald <N> prefix): 3 err, 4 warning, 5 notice, 6 info (default), 7 debug (LOG_LEVEL=debug)
 LOG_NUM=6
 [ "$LOG_LEVEL" = debug ] && LOG_NUM=7
-log() { [ "$1" -le "$LOG_NUM" ] || return 0; LOG_N=$1; LOG_C=$2; shift 2; printf "<%s>[%s] %s\n" "$LOG_N" "$LOG_C" "$*"; }
+log() {
+    [ "$1" -le "$LOG_NUM" ] || return 0
+    LOG_N=$1
+    LOG_C=$2
+    shift 2
+    printf "<%s>[%s] %s\n" "$LOG_N" "$LOG_C" "$*"
+}
 
 umask 077
 RUN_DIR="$RUNTIME_DIR"
@@ -147,6 +153,7 @@ publish_if_visible() {
 # Generational timer: increments GEN_* to invalidate pending timers without kill
 timer() { ( sleep "$2"; echo "T $1 $3" >&3 ) & }
 
+
 arm_silence() {
     [ "$SILENCE_ARMED" -eq 0 ] || return
     SILENCE_ARMED=1
@@ -160,86 +167,22 @@ cancel_silence() {
 }
 
 evaluate_audio() {
-    if command -v pactl >/dev/null 2>&1; then
-        ACTIVE_AUDIO=$(
-            pactl list sink-inputs 2>/dev/null | awk -v ignore_list="$AUDIO_IGNORE" '
-                BEGIN {
-                    n = split(ignore_list, list, " ")
-                    for (i = 1; i <= n; i++) ignore[list[i]] = 1
+    ACTIVE_AUDIO=$(
+        wpctl status 2>/dev/null | awk -v ignore_list="$AUDIO_IGNORE" '
+            BEGIN {
+                n = split(ignore_list, list, " ")
+                for (i = 1; i <= n; i++) ignore[list[i]] = 1
+            }
+            /[0-9]+\./ && !/output_|input_|monitor_/ { current_app = $2 }
+            />/ && /\[active\]/ {
+                if (current_app != "" && !(current_app in ignore)) {
+                    print current_app
+                    exit
                 }
-                function check_stream() {
-                    if (in_block && corked != "yes" && mute != "yes" && vol > 0 \
-                        && media != "AudioCallbackDriver" && app != "" && !(app in ignore)) {
-                        print app
-                        found = 1
-                        exit
-                    }
-                }
-                /^Sink Input #[0-9]+/ {
-                    check_stream()
-                    in_block = 1; corked = "no"; mute = "no"; vol = 100; app = ""; media = ""
-                    next
-                }
-                in_block && /^[[:space:]]*Corked:/ { corked = $2; next }
-                in_block && /^[[:space:]]*Mute:/   { mute = $2; next }
-                in_block && /^[[:space:]]*Volume:/ {
-                    vol = 0
-                    line = $0
-                    while (match(line, /[0-9]+%/)) {
-                        v = substr(line, RSTART, RLENGTH - 1) + 0
-                        if (v > vol) vol = v
-                        line = substr(line, RSTART + RLENGTH)
-                    }
-                    next
-                }
-                in_block && /^[[:space:]]*application\.name = / {
-                    gsub(/^[[:space:]]*application\.name = "|"$/, "")
-                    app = $0
-                    next
-                }
-                in_block && app == "" && /^[[:space:]]*application\.process\.binary = / {
-                    gsub(/^[[:space:]]*application\.process\.binary = "|"$/, "")
-                    app = $0
-                    next
-                }
-                in_block && /^[[:space:]]*media\.name = / {
-                    gsub(/^[[:space:]]*media\.name = "|"$/, "")
-                    media = $0
-                    next
-                }
-                END {
-                    if (!found) check_stream()
-                    if (NR == 0) print "@@NO_PIPEWIRE@@"
-                }
-            '
-        )
-    else
-        ACTIVE_AUDIO=$(
-            wpctl status 2>/dev/null | awk -v ignore_list="$AUDIO_IGNORE" '
-                BEGIN {
-                    n = split(ignore_list, list, " ")
-                    for (i = 1; i <= n; i++) ignore[list[i]] = 1
-                }
-                /Streams:/ { in_streams = 1; current_app = ""; next }
-                in_streams && /^[^[:alnum:]]*(Clients|Devices|Sinks|Sources|Filters|Video|Settings):/ {
-                    in_streams = 0; current_app = ""; next
-                }
-                in_streams && /[0-9]+\./ && !/output_|input_|monitor_/ {
-                    sub(/^[^0-9]*[0-9]+\.[[:space:]]*/, "")
-                    current_app = $0
-                    next
-                }
-                in_streams && />/ && /\[active\]/ {
-                    if (current_app != "" && !(current_app in ignore)) {
-                        print current_app
-                        exit
-                    }
-                }
-                END { if (NR == 0) print "@@NO_PIPEWIRE@@" }
-            '
-        )
-    fi
-
+            }
+            END { if (NR == 0) print "@@NO_PIPEWIRE@@" }
+        '
+    )
     if [ "$ACTIVE_AUDIO" = "@@NO_PIPEWIRE@@" ]; then
         ACTIVE_AUDIO=""
         AUDIO_SOURCE=unavailable
@@ -519,8 +462,8 @@ start_dbus_monitor() {
             while IFS= read -r LINE; do
                 case $LINE in
                     *member=NameOwnerChanged*) K=1 ;;
-                    *"boolean true"*)  echo L1 >&3 ;;
-                    *"boolean false"*) echo L0 >&3 ;;
+                    *"boolean true"*)          echo L1 >&3 ;;
+                    *"boolean false"*)         echo L0 >&3 ;;
                     *"string \""*)
                         V=${LINE#*\"}
                         V=${V%\"*}
@@ -602,8 +545,7 @@ shutdown_service() {
     if command -v pgrep >/dev/null 2>&1; then
         PID_LIST=""
         collect_children $$
-        # shellcheck disable=SC2086
-        [ -n "$PID_LIST" ] && kill $PID_LIST 2>/dev/null
+        [ -n "$PID_LIST" ] && kill "$PID_LIST" 2>/dev/null
     fi
 
     : > "$STATE_FILE"
