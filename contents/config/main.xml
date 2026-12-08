@@ -157,5 +157,8 @@
         <entry name="serviceRevision" type="Int">
             <default>0</default>
         </entry>
+        <entry name="pauseOnFullscreen" type="Bool">
+            <default>true</default>
+        </entry>
     </group>
 </kcfg>

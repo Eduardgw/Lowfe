@@ -36,6 +36,7 @@ LOFI_WAS_RESET=0
 EXTERNAL_ACTIVE=0
 SCREEN_LOCKED=0
 LOCK_ACTIVE=0
+FULLSCREEN_ACTIVE=0
 LOCK_HIDDEN=0
 AUDIO_HIDDEN=0
 ACTIVE_AUDIO=""
@@ -228,7 +229,7 @@ play_and_fade_in() {
     done
 }
 
-is_blocked() { [ "$SCREEN_LOCKED" -eq 1 ] || [ "$LOCK_ACTIVE" -eq 1 ]; }
+is_blocked() { [ "$SCREEN_LOCKED" -eq 1 ] || [ "$LOCK_ACTIVE" -eq 1 ] || [ "$FULLSCREEN_ACTIVE" -eq 1 ]; }
 
 block_playback() {
     cancel_silence
@@ -247,6 +248,8 @@ reevaluate() {
     if is_blocked; then
         if [ "$LOCK_ACTIVE" -eq 1 ]; then
             set_reason locked:manual "manual pause active (run 'lowfe on' to resume)"
+        elif [ "$FULLSCREEN_ACTIVE" -eq 1 ]; then
+            set_reason locked:fullscreen "fullscreen window active"
         else
             set_reason locked:screen "screen locked"
         fi
@@ -363,6 +366,23 @@ handle_hide_lock() {
     hide_widget "manual pause for more than ${HIDE_DELAY}s"
 }
 
+handle_fullscreen() {
+    if [ -f "$FULLSCREEN_LOCK" ]; then
+        [ "$FULLSCREEN_ACTIVE" -eq 0 ] || return
+        FULLSCREEN_ACTIVE=1
+        log 6 fullscreen "enabled"
+        set_reason locked:fullscreen "fullscreen window active"
+        block_playback
+        stop_lofi_slow "fullscreen"
+    else
+        [ "$FULLSCREEN_ACTIVE" -eq 1 ] || return
+        FULLSCREEN_ACTIVE=0
+        log 6 fullscreen "removed"
+        publish_if_visible
+        reevaluate
+    fi
+}
+
 on_screen_changed() {
     if [ "$1" -eq 1 ]; then
         [ "$SCREEN_LOCKED" -eq 0 ] || return
@@ -427,9 +447,12 @@ poll_lock() {
     log 4 monitor "no inotifywait: polling every 2s"
     (
         PREV=0; [ -f "$MANUAL_LOCK" ] && PREV=1
+        PREV_FS=0; [ -f "$FULLSCREEN_LOCK" ] && PREV_FS=1
         while sleep 2; do
             CURR=0; [ -f "$MANUAL_LOCK" ] && CURR=1
             [ "$CURR" -ne "$PREV" ] && { PREV=$CURR; echo F >&3; }
+            CURR_FS=0; [ -f "$FULLSCREEN_LOCK" ] && CURR_FS=1
+            [ "$CURR_FS" -ne "$PREV_FS" ] && { PREV_FS=$CURR_FS; echo FS >&3; }
         done
     ) &
 }
@@ -493,12 +516,14 @@ start_dbus_monitor() {
 start_lock_monitor() {
     LOCK_DIR=${MANUAL_LOCK%/*}
     LOCK_NAME=${MANUAL_LOCK##*/}
+    FS_NAME=${FULLSCREEN_LOCK##*/}
     if command -v inotifywait >/dev/null 2>&1 && [ -d "$LOCK_DIR" ]; then
         (
             inotifywait -m -q -e create -e delete -e moved_to -e moved_from \
                 --format "%f" "$LOCK_DIR" 2>/dev/null |
                 while IFS= read -r LINE; do
                     [ "$LINE" = "$LOCK_NAME" ] && echo F >&3
+                    [ "$LINE" = "$FS_NAME" ] && echo FS >&3
                 done
             echo F_DEAD >&3
         ) &
@@ -682,9 +707,11 @@ for NAME in $(busctl --user --no-legend --no-pager list 2>/dev/null |
     mpris_add "$NAME"
 done
 
+[ -f "$FULLSCREEN_LOCK" ] && handle_fullscreen
+
 if [ -f "$MANUAL_LOCK" ]; then
     handle_lock
-else
+elif [ "$FULLSCREEN_ACTIVE" -eq 0 ]; then
     publish_if_visible
     reevaluate
 fi
@@ -707,6 +734,7 @@ while :; do
             ;;
         M)       publish_if_visible ;;
         F)       handle_lock ;;
+        FS)      handle_fullscreen ;;
         L1)      on_screen_changed 1 ;;
         L0)      on_screen_changed 0 ;;
         P+)      mpris_add "$ARG1" ;;

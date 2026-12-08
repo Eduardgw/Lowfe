@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.explosionlab.lowfe\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 23:44-0300\n"
+"POT-Creation-Date: 2026-12-07 22:41-0300\n"
 "PO-Revision-Date: 2026-05-03 14:58+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: contents/config/config.qml:6 contents/ui/config/Service.qml:111
+#: contents/config/config.qml:6 contents/ui/config/Service.qml:112
 #, kde-format
 msgid "Service"
 msgstr "Servicio"
@@ -37,7 +37,7 @@ msgstr "Vista de panel"
 msgid "Full View"
 msgstr "Vista completa"
 
-#: contents/ui/Full.qml:148 contents/ui/config/Service.qml:133
+#: contents/ui/Full.qml:148 contents/ui/config/Service.qml:134
 #, kde-format
 msgid "Diagnose"
 msgstr "Diagnosticar"
@@ -467,7 +467,7 @@ msgstr "Sustituto del álbum:"
 msgid "Choose…"
 msgstr "Elige..."
 
-#: contents/ui/config/Full.qml:143 contents/ui/config/Service.qml:350
+#: contents/ui/config/Full.qml:143 contents/ui/config/Service.qml:357
 #, kde-format
 msgid "Clear"
 msgstr "Restablecer"
@@ -547,114 +547,124 @@ msgstr "Texto mostrado cuando no se encuentren medios:"
 msgid "Choose a Font"
 msgstr "Elige una fuente"
 
-#: contents/ui/config/Service.qml:42
+#: contents/ui/config/Service.qml:43
 #, kde-format
 msgid "Checking…"
 msgstr "Comprobando…"
 
-#: contents/ui/config/Service.qml:45
+#: contents/ui/config/Service.qml:46
 #, kde-format
 msgid "Not set up"
 msgstr "No configurado"
 
-#: contents/ui/config/Service.qml:47
+#: contents/ui/config/Service.qml:48
 #, kde-format
 msgid "Needs an update"
 msgstr "Necesita una actualización"
 
-#: contents/ui/config/Service.qml:49
+#: contents/ui/config/Service.qml:50
 #, kde-format
 msgid "The helper script could not be run"
 msgstr "No se pudo ejecutar el script auxiliar"
 
-#: contents/ui/config/Service.qml:53
+#: contents/ui/config/Service.qml:54
 #, kde-format
 msgid "Running"
 msgstr "En ejecución"
 
-#: contents/ui/config/Service.qml:55
+#: contents/ui/config/Service.qml:56
 #, kde-format
 msgid "Failed"
 msgstr "Fallido"
 
-#: contents/ui/config/Service.qml:57
+#: contents/ui/config/Service.qml:58
 #, kde-format
 msgid "Stopped"
 msgstr "Detenido"
 
-#: contents/ui/config/Service.qml:115
+#: contents/ui/config/Service.qml:116
 #, kde-format
 msgid "Status:"
 msgstr "Estado:"
 
-#: contents/ui/config/Service.qml:121
+#: contents/ui/config/Service.qml:122
 #, kde-format
 msgid "Enable"
 msgstr "Activar"
 
-#: contents/ui/config/Service.qml:121
+#: contents/ui/config/Service.qml:122
 #, kde-format
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: contents/ui/config/Service.qml:127
+#: contents/ui/config/Service.qml:128
 #, kde-format
 msgid "Disable"
 msgstr "Desactivar"
 
-#: contents/ui/config/Service.qml:139
+#: contents/ui/config/Service.qml:140
 #, kde-format
 msgid "Logs"
 msgstr "Registros"
 
-#: contents/ui/config/Service.qml:148
+#: contents/ui/config/Service.qml:149
 #, kde-format
 msgid "Music"
 msgstr "Música"
 
-#: contents/ui/config/Service.qml:152
+#: contents/ui/config/Service.qml:153
 #, kde-format
 msgid "Music folder:"
 msgstr "Carpeta de música:"
 
-#: contents/ui/config/Service.qml:166
+#: contents/ui/config/Service.qml:167
 #, kde-format
 msgid "All the music inside this folder becomes the radio playlist."
 msgstr ""
 "Toda la música dentro de esta carpeta pasa a formar parte de la lista de "
 "reproducción de la radio."
 
-#: contents/ui/config/Service.qml:173
+#: contents/ui/config/Service.qml:174
 #, kde-format
 msgid "Behaviour"
 msgstr "Comportamiento"
 
 #: contents/ui/config/Service.qml:179
 #, kde-format
+msgid "Pause on fullscreen:"
+msgstr "Pausar en pantalla completa:"
+
+#: contents/ui/config/Service.qml:180
+#, kde-format
+msgid "Pause playback when any window is in fullscreen"
+msgstr "Pausar la reproducción cuando cualquier ventana esté en pantalla completa"
+
+#: contents/ui/config/Service.qml:186
+#, kde-format
 msgid "Maximum volume:"
 msgstr "Volumen máximo:"
 
-#: contents/ui/config/Service.qml:191
+#: contents/ui/config/Service.qml:198
 #, kde-format
 msgid "Start after silence of (seconds):"
 msgstr "Iniciar tras un silencio de (segundos):"
 
-#: contents/ui/config/Service.qml:200
+#: contents/ui/config/Service.qml:207
 #, kde-format
 msgid "Reset track after external audio (seconds):"
 msgstr "Reiniciar pista tras audio externo (segundos):"
 
-#: contents/ui/config/Service.qml:210
+#: contents/ui/config/Service.qml:217
 #, kde-format
 msgid "Audio output:"
 msgstr "Salida de audio:"
 
-#: contents/ui/config/Service.qml:214
+#: contents/ui/config/Service.qml:221
 #, kde-format
 msgid "Automatic"
 msgstr "Automática"
 
-#: contents/ui/config/Service.qml:223
+#: contents/ui/config/Service.qml:230
 #, kde-format
 msgid ""
 "Automatic tries PulseAudio, then PipeWire, then ALSA, skipping outputs that "
@@ -663,84 +673,84 @@ msgstr ""
 "Automática prueba PulseAudio, luego PipeWire y después ALSA, omitiendo las "
 "salidas que hicieron fallar el reproductor."
 
-#: contents/ui/config/Service.qml:234
+#: contents/ui/config/Service.qml:241
 #, kde-format
 msgid "Ignored audio apps:"
 msgstr "Aplicaciones de audio ignoradas:"
 
-#: contents/ui/config/Service.qml:239
+#: contents/ui/config/Service.qml:246
 #, kde-format
 msgid "Space-separated names. Sounds from these apps do not stop the radio."
 msgstr ""
 "Nombres separados por espacios. Los sonidos de estas aplicaciones no "
 "detienen la radio."
 
-#: contents/ui/config/Service.qml:247
+#: contents/ui/config/Service.qml:254
 #, kde-format
 msgid "Ignored media players:"
 msgstr "Reproductores multimedia ignorados:"
 
-#: contents/ui/config/Service.qml:253
+#: contents/ui/config/Service.qml:260
 #, kde-format
 msgid "Advanced"
 msgstr "Avanzado"
 
-#: contents/ui/config/Service.qml:258
+#: contents/ui/config/Service.qml:265
 #, kde-format
 msgid "Show advanced timing and logging options"
 msgstr "Mostrar opciones avanzadas de temporización y registro"
 
-#: contents/ui/config/Service.qml:266
+#: contents/ui/config/Service.qml:273
 #, kde-format
 msgid "Hide delay on manual pause (seconds):"
 msgstr "Retraso al ocultar tras pausa manual (segundos):"
 
-#: contents/ui/config/Service.qml:279
+#: contents/ui/config/Service.qml:286
 #, kde-format
 msgid "Hide delay on external audio (seconds):"
 msgstr "Retraso al ocultar tras audio externo (segundos):"
 
-#: contents/ui/config/Service.qml:292
+#: contents/ui/config/Service.qml:299
 #, kde-format
 msgid "Audio event debounce (seconds):"
 msgstr "Antirrebote de eventos de audio (segundos):"
 
-#: contents/ui/config/Service.qml:305
+#: contents/ui/config/Service.qml:312
 #, kde-format
 msgid "PipeWire startup timeout (seconds):"
 msgstr "Tiempo de espera de inicio de PipeWire (segundos):"
 
-#: contents/ui/config/Service.qml:315
+#: contents/ui/config/Service.qml:322
 #, kde-format
 msgid "Daemon log level:"
 msgstr "Nivel de registro del demonio:"
 
-#: contents/ui/config/Service.qml:319
+#: contents/ui/config/Service.qml:326
 #, kde-format
 msgid "Info (default)"
 msgstr "Información (predeterminado)"
 
-#: contents/ui/config/Service.qml:320
+#: contents/ui/config/Service.qml:327
 #, kde-format
 msgid "Debug (verbose)"
 msgstr "Depuración (detallado)"
 
-#: contents/ui/config/Service.qml:325
+#: contents/ui/config/Service.qml:332
 #, kde-format
 msgid "Save and restart service"
 msgstr "Guardar y reiniciar servicio"
 
-#: contents/ui/config/Service.qml:337
+#: contents/ui/config/Service.qml:344
 #, kde-format
 msgid "Output:"
 msgstr "Salida:"
 
-#: contents/ui/config/Service.qml:341
+#: contents/ui/config/Service.qml:348
 #, kde-format
 msgid "Copy"
 msgstr "Copiar"
 
-#: contents/ui/config/Service.qml:375
+#: contents/ui/config/Service.qml:382
 #, kde-format
 msgid "Choose the folder with your lofi music"
 msgstr "Elige la carpeta con tu música lofi"

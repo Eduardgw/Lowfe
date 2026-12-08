@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.explosionlab.lowfe\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 23:44-0300\n"
+"POT-Creation-Date: 2026-12-07 22:41-0300\n"
 "PO-Revision-Date: 2026-09-21 00:00+0300\n"
 "Last-Translator: A coffee lover\n"
 "Language-Team: none\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: contents/config/config.qml:6 contents/ui/config/Service.qml:111
+#: contents/config/config.qml:6 contents/ui/config/Service.qml:112
 #, kde-format
 msgid "Service"
 msgstr "Hizmet"
@@ -38,7 +38,7 @@ msgstr "Panel Görünümü"
 msgid "Full View"
 msgstr "Tam Görünüm"
 
-#: contents/ui/Full.qml:148 contents/ui/config/Service.qml:133
+#: contents/ui/Full.qml:148 contents/ui/config/Service.qml:134
 #, kde-format
 msgid "Diagnose"
 msgstr "Tanıla"
@@ -69,8 +69,8 @@ msgid ""
 "The Lowfe background service is not set up yet. It plays lofi on its own "
 "when nothing else is playing."
 msgstr ""
-"Lowfe arka plan hizmeti henüz kurulmamış. Başka hiçbir şey çalmıyorken "
-"kendi başına lofi çalar."
+"Lowfe arka plan hizmeti henüz kurulmamış. Başka hiçbir şey çalmıyorken kendi "
+"başına lofi çalar."
 
 #: contents/ui/Player.qml:35
 #, kde-format
@@ -464,7 +464,7 @@ msgstr "Albüm yer tutucusu:"
 msgid "Choose…"
 msgstr "Seç…"
 
-#: contents/ui/config/Full.qml:143 contents/ui/config/Service.qml:350
+#: contents/ui/config/Full.qml:143 contents/ui/config/Service.qml:357
 #, kde-format
 msgid "Clear"
 msgstr "Temizle"
@@ -544,112 +544,122 @@ msgstr "Medya bulunamadığında gösterilen metin:"
 msgid "Choose a Font"
 msgstr "Yazı Tipi Seç"
 
-#: contents/ui/config/Service.qml:42
+#: contents/ui/config/Service.qml:43
 #, kde-format
 msgid "Checking…"
 msgstr "Denetleniyor…"
 
-#: contents/ui/config/Service.qml:45
+#: contents/ui/config/Service.qml:46
 #, kde-format
 msgid "Not set up"
 msgstr "Kurulmamış"
 
-#: contents/ui/config/Service.qml:47
+#: contents/ui/config/Service.qml:48
 #, kde-format
 msgid "Needs an update"
 msgstr "Güncelleme gerekiyor"
 
-#: contents/ui/config/Service.qml:49
+#: contents/ui/config/Service.qml:50
 #, kde-format
 msgid "The helper script could not be run"
 msgstr "Yardımcı betik çalıştırılamadı"
 
-#: contents/ui/config/Service.qml:53
+#: contents/ui/config/Service.qml:54
 #, kde-format
 msgid "Running"
 msgstr "Çalışıyor"
 
-#: contents/ui/config/Service.qml:55
+#: contents/ui/config/Service.qml:56
 #, kde-format
 msgid "Failed"
 msgstr "Başarısız oldu"
 
-#: contents/ui/config/Service.qml:57
+#: contents/ui/config/Service.qml:58
 #, kde-format
 msgid "Stopped"
 msgstr "Durduruldu"
 
-#: contents/ui/config/Service.qml:115
+#: contents/ui/config/Service.qml:116
 #, kde-format
 msgid "Status:"
 msgstr "Durum:"
 
-#: contents/ui/config/Service.qml:121
+#: contents/ui/config/Service.qml:122
 #, kde-format
 msgid "Enable"
 msgstr "Etkinleştir"
 
-#: contents/ui/config/Service.qml:121
+#: contents/ui/config/Service.qml:122
 #, kde-format
 msgid "Restart"
 msgstr "Yeniden Başlat"
 
-#: contents/ui/config/Service.qml:127
+#: contents/ui/config/Service.qml:128
 #, kde-format
 msgid "Disable"
 msgstr "Devre Dışı Bırak"
 
-#: contents/ui/config/Service.qml:139
+#: contents/ui/config/Service.qml:140
 #, kde-format
 msgid "Logs"
 msgstr "Günlükler"
 
-#: contents/ui/config/Service.qml:148
+#: contents/ui/config/Service.qml:149
 #, kde-format
 msgid "Music"
 msgstr "Müzik"
 
-#: contents/ui/config/Service.qml:152
+#: contents/ui/config/Service.qml:153
 #, kde-format
 msgid "Music folder:"
 msgstr "Müzik klasörü:"
 
-#: contents/ui/config/Service.qml:166
+#: contents/ui/config/Service.qml:167
 #, kde-format
 msgid "All the music inside this folder becomes the radio playlist."
 msgstr "Bu klasördeki tüm müzikler radyo oynatma listesine eklenir."
 
-#: contents/ui/config/Service.qml:173
+#: contents/ui/config/Service.qml:174
 #, kde-format
 msgid "Behaviour"
 msgstr "Davranış"
 
 #: contents/ui/config/Service.qml:179
 #, kde-format
+msgid "Pause on fullscreen:"
+msgstr "Tam ekranda duraklat:"
+
+#: contents/ui/config/Service.qml:180
+#, kde-format
+msgid "Pause playback when any window is in fullscreen"
+msgstr "Herhangi bir pencere tam ekrandayken oynatmayı duraklat"
+
+#: contents/ui/config/Service.qml:186
+#, kde-format
 msgid "Maximum volume:"
 msgstr "Maksimum ses düzeyi:"
 
-#: contents/ui/config/Service.qml:191
+#: contents/ui/config/Service.qml:198
 #, kde-format
 msgid "Start after silence of (seconds):"
 msgstr "Şu kadar sessizlikten sonra başlat (saniye):"
 
-#: contents/ui/config/Service.qml:200
+#: contents/ui/config/Service.qml:207
 #, kde-format
 msgid "Reset track after external audio (seconds):"
 msgstr "Harici sesten sonra parçayı sıfırla (saniye):"
 
-#: contents/ui/config/Service.qml:210
+#: contents/ui/config/Service.qml:217
 #, kde-format
 msgid "Audio output:"
 msgstr "Ses çıkışı:"
 
-#: contents/ui/config/Service.qml:214
+#: contents/ui/config/Service.qml:221
 #, kde-format
 msgid "Automatic"
 msgstr "Otomatik"
 
-#: contents/ui/config/Service.qml:223
+#: contents/ui/config/Service.qml:230
 #, kde-format
 msgid ""
 "Automatic tries PulseAudio, then PipeWire, then ALSA, skipping outputs that "
@@ -658,83 +668,83 @@ msgstr ""
 "Otomatik seçeneği; oynatıcının çökmesine neden olan çıkışları atlayarak "
 "sırasıyla PulseAudio, PipeWire ve ALSA'yı dener."
 
-#: contents/ui/config/Service.qml:234
+#: contents/ui/config/Service.qml:241
 #, kde-format
 msgid "Ignored audio apps:"
 msgstr "Yoksayılan ses uygulamaları:"
 
-#: contents/ui/config/Service.qml:239
+#: contents/ui/config/Service.qml:246
 #, kde-format
 msgid "Space-separated names. Sounds from these apps do not stop the radio."
 msgstr ""
 "Boşlukla ayrılmış adlar. Bu uygulamalardan gelen sesler radyoyu durdurmaz."
 
-#: contents/ui/config/Service.qml:247
+#: contents/ui/config/Service.qml:254
 #, kde-format
 msgid "Ignored media players:"
 msgstr "Yoksayılan medya oynatıcıları:"
 
-#: contents/ui/config/Service.qml:253
+#: contents/ui/config/Service.qml:260
 #, kde-format
 msgid "Advanced"
 msgstr "Gelişmiş"
 
-#: contents/ui/config/Service.qml:258
+#: contents/ui/config/Service.qml:265
 #, kde-format
 msgid "Show advanced timing and logging options"
 msgstr "Gelişmiş zamanlama ve günlükleme seçeneklerini göster"
 
-#: contents/ui/config/Service.qml:266
+#: contents/ui/config/Service.qml:273
 #, kde-format
 msgid "Hide delay on manual pause (seconds):"
 msgstr "Elle duraklatmada gizleme gecikmesi (saniye):"
 
-#: contents/ui/config/Service.qml:279
+#: contents/ui/config/Service.qml:286
 #, kde-format
 msgid "Hide delay on external audio (seconds):"
 msgstr "Harici seste gizleme gecikmesi (saniye):"
 
-#: contents/ui/config/Service.qml:292
+#: contents/ui/config/Service.qml:299
 #, kde-format
 msgid "Audio event debounce (seconds):"
 msgstr "Ses olayı sekme önleme süresi (saniye):"
 
-#: contents/ui/config/Service.qml:305
+#: contents/ui/config/Service.qml:312
 #, kde-format
 msgid "PipeWire startup timeout (seconds):"
 msgstr "PipeWire başlangıç zaman aşımı (saniye):"
 
-#: contents/ui/config/Service.qml:315
+#: contents/ui/config/Service.qml:322
 #, kde-format
 msgid "Daemon log level:"
 msgstr "Arka plan programı günlük düzeyi:"
 
-#: contents/ui/config/Service.qml:319
+#: contents/ui/config/Service.qml:326
 #, kde-format
 msgid "Info (default)"
 msgstr "Bilgi (varsayılan)"
 
-#: contents/ui/config/Service.qml:320
+#: contents/ui/config/Service.qml:327
 #, kde-format
 msgid "Debug (verbose)"
 msgstr "Hata ayıklama (ayrıntılı)"
 
-#: contents/ui/config/Service.qml:325
+#: contents/ui/config/Service.qml:332
 #, kde-format
 msgid "Save and restart service"
 msgstr "Kaydet ve hizmeti yeniden başlat"
 
-#: contents/ui/config/Service.qml:337
+#: contents/ui/config/Service.qml:344
 #, kde-format
 msgid "Output:"
 msgstr "Çıktı:"
 
-#: contents/ui/config/Service.qml:341
+#: contents/ui/config/Service.qml:348
 #, kde-format
 msgid "Copy"
 msgstr "Kopyala"
 
-#: contents/ui/config/Service.qml:375
+#: contents/ui/config/Service.qml:382
 #, kde-format
 msgid "Choose the folder with your lofi music"
 msgstr "Lofi müziklerinizin bulunduğu klasörü seçin"

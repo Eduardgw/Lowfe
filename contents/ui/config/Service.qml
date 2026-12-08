@@ -17,6 +17,7 @@ KCM.SimpleKCM {
 
     property int cfg_serviceRevision
     property int cfg_serviceRevisionDefault: 0
+    property alias cfg_pauseOnFullscreen: pauseOnFullscreen.checked
 
     signal configurationChanged
 
@@ -171,6 +172,12 @@ KCM.SimpleKCM {
             Kirigami.Separator {
                 Kirigami.FormData.isSection: true
                 Kirigami.FormData.label: i18n("Behaviour")
+            }
+
+            QQC2.CheckBox {
+                id: pauseOnFullscreen
+                Kirigami.FormData.label: i18n("Pause on fullscreen:")
+                text: i18n("Pause playback when any window is in fullscreen")
             }
 
             QQC2.SpinBox {

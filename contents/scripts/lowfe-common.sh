@@ -4,7 +4,7 @@
 # This file is sourced by both the CLI (lowfe) and the daemon (lowfe-daemon.sh).
 # It is the SINGLE source of truth for paths and default values.
 
-LOWFE_VERSION="2.0.1"
+LOWFE_VERSION="2.1.0"
 LOWFE_UNIT="lowfe.service"
 LOWFE_OLD_UNIT="lowfe-radio.service"   # pre-plasmoid service (migrated by "setup")
 
@@ -22,6 +22,7 @@ CONFIG_DIR="$XDG_CONFIG_HOME/lowfe"
 CONFIG_FILE="$CONFIG_DIR/lowfe.conf"
 STATE_DIR="$XDG_STATE_HOME/lowfe"
 MANUAL_LOCK="$STATE_DIR/manual_pause"
+FULLSCREEN_LOCK="$STATE_DIR/fullscreen.lock"
 MPD_DB="$STATE_DIR/mpd.db"
 MPD_LOG="$STATE_DIR/mpd.log"            # mpd stderr (previous log rotated to mpd.log.1)
 BAD_OUTPUTS="$STATE_DIR/bad_outputs"   # audio outputs that crashed mpd (one per line)
@@ -137,7 +138,7 @@ save_config() {
     } > "$_tmp" && mv -f "$_tmp" "$CONFIG_FILE"
 }
 
-# Manual lock
+# Manual and lock
 lock_exists() { [ -f "$MANUAL_LOCK" ]; }
 create_lock() { mkdir -p "$STATE_DIR" && : > "$MANUAL_LOCK"; }
 remove_lock() { rm -f "$MANUAL_LOCK"; }

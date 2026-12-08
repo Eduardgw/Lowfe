@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.explosionlab.lowfe\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 23:44-0300\n"
+"POT-Creation-Date: 2026-12-07 22:41-0300\n"
 "PO-Revision-Date: 2026-08-02 07:43+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: contents/config/config.qml:6 contents/ui/config/Service.qml:111
+#: contents/config/config.qml:6 contents/ui/config/Service.qml:112
 #, kde-format
 msgid "Service"
 msgstr "服务"
@@ -38,7 +38,7 @@ msgstr "面板视图"
 msgid "Full View"
 msgstr "完整视图"
 
-#: contents/ui/Full.qml:148 contents/ui/config/Service.qml:133
+#: contents/ui/Full.qml:148 contents/ui/config/Service.qml:134
 #, kde-format
 msgid "Diagnose"
 msgstr "诊断"
@@ -68,8 +68,7 @@ msgstr "无法运行 Lowfe 辅助脚本。"
 msgid ""
 "The Lowfe background service is not set up yet. It plays lofi on its own "
 "when nothing else is playing."
-msgstr ""
-"Lowfe 后台服务尚未配置。当没有其他媒体播放时，它会自动播放 lofi 音乐。"
+msgstr "Lowfe 后台服务尚未配置。当没有其他媒体播放时，它会自动播放 lofi 音乐。"
 
 #: contents/ui/Player.qml:35
 #, kde-format
@@ -96,8 +95,7 @@ msgstr "在 %1 中未找到可播放的曲目。"
 msgid ""
 "Indexing your music library… %1 tracks found so far. The first time can take "
 "a while."
-msgstr ""
-"正在索引您的音乐库… 目前已找到 %1 首曲目。首次索引可能需要一些时间。"
+msgstr "正在索引您的音乐库… 目前已找到 %1 首曲目。首次索引可能需要一些时间。"
 
 #: contents/ui/Player.qml:45
 #, kde-format
@@ -456,7 +454,7 @@ msgstr "专辑占位图："
 msgid "Choose…"
 msgstr "选择…"
 
-#: contents/ui/config/Full.qml:143 contents/ui/config/Service.qml:350
+#: contents/ui/config/Full.qml:143 contents/ui/config/Service.qml:357
 #, kde-format
 msgid "Clear"
 msgstr "清除"
@@ -536,195 +534,206 @@ msgstr "未找到媒体时显示的文本："
 msgid "Choose a Font"
 msgstr "选择字体"
 
-#: contents/ui/config/Service.qml:42
+#: contents/ui/config/Service.qml:43
 #, kde-format
 msgid "Checking…"
 msgstr "正在检查…"
 
-#: contents/ui/config/Service.qml:45
+#: contents/ui/config/Service.qml:46
 #, kde-format
 msgid "Not set up"
 msgstr "未配置"
 
-#: contents/ui/config/Service.qml:47
+#: contents/ui/config/Service.qml:48
 #, kde-format
 msgid "Needs an update"
 msgstr "需要更新"
 
-#: contents/ui/config/Service.qml:49
+#: contents/ui/config/Service.qml:50
 #, kde-format
 msgid "The helper script could not be run"
 msgstr "无法运行辅助脚本"
 
-#: contents/ui/config/Service.qml:53
+#: contents/ui/config/Service.qml:54
 #, kde-format
 msgid "Running"
 msgstr "正在运行"
 
-#: contents/ui/config/Service.qml:55
+#: contents/ui/config/Service.qml:56
 #, kde-format
 msgid "Failed"
 msgstr "失败"
 
-#: contents/ui/config/Service.qml:57
+#: contents/ui/config/Service.qml:58
 #, kde-format
 msgid "Stopped"
 msgstr "已停止"
 
-#: contents/ui/config/Service.qml:115
+#: contents/ui/config/Service.qml:116
 #, kde-format
 msgid "Status:"
 msgstr "状态："
 
-#: contents/ui/config/Service.qml:121
+#: contents/ui/config/Service.qml:122
 #, kde-format
 msgid "Enable"
 msgstr "启用"
 
-#: contents/ui/config/Service.qml:121
+#: contents/ui/config/Service.qml:122
 #, kde-format
 msgid "Restart"
 msgstr "重启"
 
-#: contents/ui/config/Service.qml:127
+#: contents/ui/config/Service.qml:128
 #, kde-format
 msgid "Disable"
 msgstr "禁用"
 
-#: contents/ui/config/Service.qml:139
+#: contents/ui/config/Service.qml:140
 #, kde-format
 msgid "Logs"
 msgstr "日志"
 
-#: contents/ui/config/Service.qml:148
+#: contents/ui/config/Service.qml:149
 #, kde-format
 msgid "Music"
 msgstr "音乐"
 
-#: contents/ui/config/Service.qml:152
+#: contents/ui/config/Service.qml:153
 #, kde-format
 msgid "Music folder:"
 msgstr "音乐文件夹："
 
-#: contents/ui/config/Service.qml:166
+#: contents/ui/config/Service.qml:167
 #, kde-format
 msgid "All the music inside this folder becomes the radio playlist."
 msgstr "此文件夹中的所有音乐都将成为电台播放列表。"
 
-#: contents/ui/config/Service.qml:173
+#: contents/ui/config/Service.qml:174
 #, kde-format
 msgid "Behaviour"
 msgstr "行为"
 
 #: contents/ui/config/Service.qml:179
 #, kde-format
+msgid "Pause on fullscreen:"
+msgstr "全屏时暂停："
+
+#: contents/ui/config/Service.qml:180
+#, kde-format
+msgid "Pause playback when any window is in fullscreen"
+msgstr "当任意窗口处于全屏状态时暂停播放"
+
+#: contents/ui/config/Service.qml:186
+#, kde-format
 msgid "Maximum volume:"
 msgstr "最大音量："
 
-#: contents/ui/config/Service.qml:191
+#: contents/ui/config/Service.qml:198
 #, kde-format
 msgid "Start after silence of (seconds):"
 msgstr "静音多久后启动（秒）："
 
-#: contents/ui/config/Service.qml:200
+#: contents/ui/config/Service.qml:207
 #, kde-format
 msgid "Reset track after external audio (seconds):"
 msgstr "外部音频播放多久后重置曲目（秒）："
 
-#: contents/ui/config/Service.qml:210
+#: contents/ui/config/Service.qml:217
 #, kde-format
 msgid "Audio output:"
 msgstr "音频输出："
 
-#: contents/ui/config/Service.qml:214
+#: contents/ui/config/Service.qml:221
 #, kde-format
 msgid "Automatic"
 msgstr "自动"
 
-#: contents/ui/config/Service.qml:223
+#: contents/ui/config/Service.qml:230
 #, kde-format
 msgid ""
 "Automatic tries PulseAudio, then PipeWire, then ALSA, skipping outputs that "
 "made the player crash."
 msgstr ""
-"自动模式会依次尝试 PulseAudio、PipeWire 和 ALSA，并跳过曾导致播放器崩溃的输出。"
+"自动模式会依次尝试 PulseAudio、PipeWire 和 ALSA，并跳过曾导致播放器崩溃的输"
+"出。"
 
-#: contents/ui/config/Service.qml:234
+#: contents/ui/config/Service.qml:241
 #, kde-format
 msgid "Ignored audio apps:"
 msgstr "忽略的音频应用："
 
-#: contents/ui/config/Service.qml:239
+#: contents/ui/config/Service.qml:246
 #, kde-format
 msgid "Space-separated names. Sounds from these apps do not stop the radio."
 msgstr "以空格分隔的名称。来自这些应用的声音不会停止电台播放。"
 
-#: contents/ui/config/Service.qml:247
+#: contents/ui/config/Service.qml:254
 #, kde-format
 msgid "Ignored media players:"
 msgstr "忽略的媒体播放器："
 
-#: contents/ui/config/Service.qml:253
+#: contents/ui/config/Service.qml:260
 #, kde-format
 msgid "Advanced"
 msgstr "高级"
 
-#: contents/ui/config/Service.qml:258
+#: contents/ui/config/Service.qml:265
 #, kde-format
 msgid "Show advanced timing and logging options"
 msgstr "显示高级计时与日志选项"
 
-#: contents/ui/config/Service.qml:266
+#: contents/ui/config/Service.qml:273
 #, kde-format
 msgid "Hide delay on manual pause (seconds):"
 msgstr "手动暂停时的隐藏延迟（秒）："
 
-#: contents/ui/config/Service.qml:279
+#: contents/ui/config/Service.qml:286
 #, kde-format
 msgid "Hide delay on external audio (seconds):"
 msgstr "外部音频播放时的隐藏延迟（秒）："
 
-#: contents/ui/config/Service.qml:292
+#: contents/ui/config/Service.qml:299
 #, kde-format
 msgid "Audio event debounce (seconds):"
 msgstr "音频事件防抖时间（秒）："
 
-#: contents/ui/config/Service.qml:305
+#: contents/ui/config/Service.qml:312
 #, kde-format
 msgid "PipeWire startup timeout (seconds):"
 msgstr "PipeWire 启动超时时间（秒）："
 
-#: contents/ui/config/Service.qml:315
+#: contents/ui/config/Service.qml:322
 #, kde-format
 msgid "Daemon log level:"
 msgstr "守护进程日志级别："
 
-#: contents/ui/config/Service.qml:319
+#: contents/ui/config/Service.qml:326
 #, kde-format
 msgid "Info (default)"
 msgstr "信息（默认）"
 
-#: contents/ui/config/Service.qml:320
+#: contents/ui/config/Service.qml:327
 #, kde-format
 msgid "Debug (verbose)"
 msgstr "调试（详细）"
 
-#: contents/ui/config/Service.qml:325
+#: contents/ui/config/Service.qml:332
 #, kde-format
 msgid "Save and restart service"
 msgstr "保存并重启服务"
 
-#: contents/ui/config/Service.qml:337
+#: contents/ui/config/Service.qml:344
 #, kde-format
 msgid "Output:"
 msgstr "输出："
 
-#: contents/ui/config/Service.qml:341
+#: contents/ui/config/Service.qml:348
 #, kde-format
 msgid "Copy"
 msgstr "复制"
 
-#: contents/ui/config/Service.qml:375
+#: contents/ui/config/Service.qml:382
 #, kde-format
 msgid "Choose the folder with your lofi music"
 msgstr "选择存放 lofi 音乐的文件夹"
